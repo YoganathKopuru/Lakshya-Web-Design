@@ -47,7 +47,7 @@ test('hero draws its halftone screen behind the headline', async ({ page }) => {
   await expect(page.locator('[data-hero] video')).toHaveCount(0);
 });
 
-test('the hero offers a project action and a route to expertise', async ({
+test('the hero offers a project action and a route to the work', async ({
   page,
 }) => {
   await page.goto('/');
@@ -59,8 +59,8 @@ test('the hero offers a project action and a route to expertise', async ({
     hero.getByRole('link', { name: 'Discuss your project' }),
   ).toHaveAttribute('href', '/contact/');
   await expect(
-    hero.getByRole('link', { name: 'Explore expertise' }),
-  ).toHaveAttribute('href', '/services/');
+    hero.getByRole('link', { name: 'Explore our work' }),
+  ).toHaveAttribute('href', '/work/');
 });
 
 test('hero console moves the journey focus with each practice tab', async ({

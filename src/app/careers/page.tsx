@@ -23,8 +23,8 @@ export default function Careers() {
           </Curtain>
         </h1>
         <p>
-          Meaningful challenges. Connected disciplines. Explore a career at the
-          intersection of technology, engineering and business.
+          Tell us which discipline you work in, share a project you contributed
+          to, and describe the kind of problem you want to solve next.
         </p>
       </section>
       <section className="section wrap careers-layout">

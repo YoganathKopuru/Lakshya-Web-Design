@@ -19,10 +19,14 @@ export function DeliveryExperience() {
         <div>
           <span className="eyebrow">02 — DELIVERY EXPERIENCE</span>
           <h2>
-            Technology that connects
+            Where engineering
             <br />
-            <span className="muted">to the real world.</span>
+            <span className="muted">meets daily work.</span>
           </h2>
+          <p className={styles.intro}>
+            Explore how information moves through a factory, a business
+            workflow, and a healthcare operation.
+          </p>
         </div>
         <Link className="text-link" href="/work/">
           Explore our work <ArrowUpRight size={18} />

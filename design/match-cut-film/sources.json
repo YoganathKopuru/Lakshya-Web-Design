@@ -1,0 +1,729 @@
+{
+  "title": "Instruments",
+  "fps": 24,
+  "night": [0.0196, 0.0235, 0.0588],
+  "notes": "Each shot is matched on one circle (cx, cy, rx, ry in pixels of the fetched image). At every cut the outgoing and incoming circles are the same size and place on screen. radius: the circle's radius on screen at the shot's first and last frame, as a fraction of the frame's shorter side. spin: degrees turned across the shot. mask: 'iris' keeps the photograph out to edge x the circle's radius and lets it fall to night over feather (either may be [first, last] to open or close the iris across the shot; the engine shot opens from the lens's iris to reveal the people); fade softens the photograph's own borders (fraction of its size). night: the site's night colour (sRGB) the photographs sit on.",
+  "shots": [
+    {
+      "id": "astrolabe",
+      "frames": 30,
+      "radius": [0.33, 0.355],
+      "ease": "linear",
+      "spin": 4,
+      "mask": {
+        "type": "iris",
+        "edge": 0.995,
+        "feather": 0.01
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "met",
+        "id": 923639,
+        "size": [3760, 4000]
+      },
+      "circle": {
+        "cx": 1854,
+        "cy": 2360,
+        "rx": 1028,
+        "ry": 1028
+      },
+      "credit": {
+        "library": "The Metropolitan Museum of Art",
+        "title": "Astrolabe",
+        "maker": "Regiomontanus",
+        "date": "1462",
+        "licence": "Public domain (The Met Open Access, CC0)",
+        "page": "https://www.metmuseum.org/art/collection/search/923639"
+      }
+    },
+    {
+      "id": "flywheel",
+      "frames": 12,
+      "radius": [0.355, 0.38],
+      "ease": "linear",
+      "spin": -3,
+      "mask": {
+        "type": "iris",
+        "edge": 1,
+        "feather": 0.03
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "commons",
+        "id": "File:FLY WHEEL IN FOREGROUND, STEAM ENGINE IN BACKROUND - Estate Whim, Horizontal Steam Engine, Frederiksted vicinity, Frederiksted, St. Croix, VI HAER VI,1-WEST,1-D-3.tif",
+        "width": 3840,
+        "size": [3840, 2779]
+      },
+      "circle": {
+        "cx": 2079,
+        "cy": 1180,
+        "rx": 1000,
+        "ry": 1000
+      },
+      "credit": {
+        "library": "Library of Congress, Historic American Engineering Record (via Wikimedia Commons)",
+        "title": "Fly wheel in foreground, steam engine in background, Estate Whim, St. Croix (HAER VI,1-WEST,1-D-3)",
+        "maker": "Jet Lowe",
+        "date": "1985",
+        "licence": "Public domain (US government work)",
+        "page": "https://www.loc.gov/pictures/item/vi0183.photos.166775p"
+      }
+    },
+    {
+      "id": "lens",
+      "frames": 12,
+      "radius": [0.38, 0.41],
+      "ease": "linear",
+      "spin": 0,
+      "mask": {
+        "type": "iris",
+        "edge": 1.3,
+        "feather": 0.35
+      },
+      "exposure": 0.85,
+      "source": {
+        "kind": "commons",
+        "id": "File:Liston Range Rear Light, County Road 2, Biddles Corner, New Castle County, DE HAER DEL,2-BIDCO.V,1-10.tif",
+        "width": 3840,
+        "size": [3840, 4804]
+      },
+      "circle": {
+        "cx": 2447,
+        "cy": 2800,
+        "rx": 1055,
+        "ry": 1200
+      },
+      "credit": {
+        "library": "Library of Congress, Historic American Engineering Record (via Wikimedia Commons)",
+        "title": "Liston Range Rear Light, County Road 2, Biddles Corner, New Castle County, DE (HAER DEL,2-BIDCO.V,1-10): the lighthouse's Fresnel lens",
+        "maker": "Historic American Engineering Record",
+        "date": "documentation compiled after 1968",
+        "licence": "Public domain (US government work)",
+        "page": "https://commons.wikimedia.org/wiki/File:Liston_Range_Rear_Light,_County_Road_2,_Biddles_Corner,_New_Castle_County,_DE_HAER_DEL,2-BIDCO.V,1-10.tif",
+        "loc": "https://www.loc.gov/pictures/item/de0044.photos.031353p"
+      }
+    },
+    {
+      "id": "engine",
+      "frames": 22,
+      "radius": [0.41, 0.15],
+      "ease": "out",
+      "spin": 0,
+      "mask": {
+        "type": "iris",
+        "edge": [1.3, 3],
+        "feather": [0.35, 1.2],
+        "fade": 0.1
+      },
+      "exposure": 0.7,
+      "source": {
+        "kind": "commons",
+        "id": "File:Woman working on R-1830 engine at Douglas Aircraft 1942.jpg",
+        "width": 3840,
+        "size": [3840, 4755]
+      },
+      "circle": {
+        "cx": 1440.1,
+        "cy": 2289.2,
+        "rx": 509.5,
+        "ry": 509.5
+      },
+      "credit": {
+        "library": "Library of Congress, FSA/OWI Collection (via Wikimedia Commons)",
+        "title": "A woman trained as an engine mechanic at work on a Pratt & Whitney R-1830 radial engine, Douglas Aircraft Company, Long Beach, California",
+        "maker": "Alfred T. Palmer",
+        "date": "October 1942",
+        "licence": "Public domain (US government work)",
+        "page": "https://commons.wikimedia.org/wiki/File:Woman_working_on_R-1830_engine_at_Douglas_Aircraft_1942.jpg",
+        "loc": "Library of Congress digital ID fsac.1a35329 (https://hdl.loc.gov/loc.pnp/fsac.1a35329)"
+      }
+    },
+    {
+      "id": "wheel",
+      "frames": 12,
+      "radius": [0.15, 0.36],
+      "ease": "inOut",
+      "spin": 0,
+      "mask": {
+        "type": "iris",
+        "edge": 1.2,
+        "feather": 0.15
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "si",
+        "id": "NASM-NASM2020-00050",
+        "max": 4000,
+        "size": [4000, 3000]
+      },
+      "circle": {
+        "cx": 1845.7,
+        "cy": 2102.9,
+        "rx": 462.9,
+        "ry": 462.9
+      },
+      "credit": {
+        "library": "Smithsonian National Air and Space Museum (Smithsonian Open Access)",
+        "title": "Lunar Roving Vehicle, Qualification Test Unit",
+        "maker": "Boeing Company (vehicle); Smithsonian (photograph)",
+        "date": "vehicle ca. 1971",
+        "licence": "CC0 (Smithsonian Open Access)",
+        "page": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2020-00050"
+      }
+    },
+    {
+      "id": "spark",
+      "frames": 12,
+      "radius": [0.36, 0.38],
+      "ease": "linear",
+      "spin": 3,
+      "mask": {
+        "type": "iris",
+        "edge": 1.6,
+        "feather": 0.5
+      },
+      "exposure": 0.8,
+      "source": {
+        "kind": "commons",
+        "id": "File:Round Hill van de Graaff generator 1.png",
+        "width": 3840,
+        "size": [2530, 3296]
+      },
+      "circle": {
+        "cx": 1440.8,
+        "cy": 1219.5,
+        "rx": 334.3,
+        "ry": 334.3
+      },
+      "credit": {
+        "library": "Wikimedia Commons (MIT Museum, GCP 00043787)",
+        "title": "Electrical streamers from the demonstration Van de Graaff generator, Round Hill, South Dartmouth, Massachusetts",
+        "maker": "John G. Trump",
+        "date": "22 August 1935",
+        "licence": "Public domain (as marked on Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Round_Hill_van_de_Graaff_generator_1.png"
+      }
+    },
+    {
+      "id": "reactor",
+      "frames": 12,
+      "radius": [0.38, 0.36],
+      "ease": "linear",
+      "spin": -4,
+      "mask": {
+        "type": "iris",
+        "edge": 1.3,
+        "feather": 0.4
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "commons",
+        "id": "File:The Advanced Test Reactor at Idaho National Laboratory (14676550274).jpg",
+        "width": 3840,
+        "size": [2411, 3168]
+      },
+      "circle": {
+        "cx": 1216,
+        "cy": 2016,
+        "rx": 560,
+        "ry": 560
+      },
+      "credit": {
+        "library": "US Nuclear Regulatory Commission (via Wikimedia Commons)",
+        "title": "The Advanced Test Reactor at Idaho National Laboratory: fuel elements in Cherenkov light",
+        "maker": "US Nuclear Regulatory Commission",
+        "date": "2014",
+        "licence": "Public domain (US government work)",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Advanced_Test_Reactor_at_Idaho_National_Laboratory_(14676550274).jpg"
+      }
+    },
+    {
+      "id": "bubble",
+      "frames": 12,
+      "radius": [0.36, 0.38],
+      "ease": "linear",
+      "spin": 5,
+      "mask": {
+        "type": "iris",
+        "edge": 1,
+        "feather": 0.02
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "commons",
+        "id": "File:Synchrotron background test in 4-inch bubble chamber. Photograph taken July 27, 1955. Bubble Chamber-27 - DPLA - b6d5a3ec40b03d8ae7481eb9912553ff.jpg",
+        "width": 3840,
+        "size": [2170, 2222]
+      },
+      "circle": {
+        "cx": 1053.9,
+        "cy": 1149.1,
+        "rx": 990.4,
+        "ry": 990.4
+      },
+      "credit": {
+        "library": "US National Archives / Lawrence Berkeley National Laboratory (via Wikimedia Commons)",
+        "title": "Synchrotron background test in 4-inch bubble chamber",
+        "maker": "Lawrence Berkeley National Laboratory",
+        "date": "27 July 1955",
+        "licence": "Public domain (US government work)",
+        "page": "https://commons.wikimedia.org/wiki/File:Synchrotron_background_test_in_4-inch_bubble_chamber._Photograph_taken_July_27,_1955._Bubble_Chamber-27_-_DPLA_-_b6d5a3ec40b03d8ae7481eb9912553ff.jpg"
+      }
+    },
+    {
+      "id": "quantum",
+      "frames": 12,
+      "radius": [0.38, 0.36],
+      "ease": "linear",
+      "spin": -4,
+      "mask": {
+        "type": "iris",
+        "edge": 1,
+        "feather": 0.03
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "commons",
+        "id": "File:Dilution refrigerator at BBN Technologies, 2009.jpg",
+        "width": 3840,
+        "size": [2682, 2231]
+      },
+      "circle": {
+        "cx": 1019.2,
+        "cy": 1325.7,
+        "rx": 616.9,
+        "ry": 616.9
+      },
+      "credit": {
+        "library": "Wikimedia Commons",
+        "title": "Dilution refrigerator (the cold stage of a quantum computer) at BBN Technologies",
+        "maker": "Daderot",
+        "date": "14 May 2009",
+        "licence": "CC0 (public domain dedication)",
+        "page": "https://commons.wikimedia.org/wiki/File:Dilution_refrigerator_at_BBN_Technologies,_2009.jpg"
+      }
+    },
+    {
+      "id": "silicon",
+      "frames": 14,
+      "radius": [0.36, 0.38],
+      "ease": "linear",
+      "spin": 6,
+      "mask": {
+        "type": "iris",
+        "edge": 1.1,
+        "feather": 0.02
+      },
+      "exposure": 0.5,
+      "source": {
+        "kind": "nasa",
+        "id": "S69-39148",
+        "size": [4380, 3234]
+      },
+      "circle": {
+        "cx": 3084.8,
+        "cy": 1564.3,
+        "rx": 907.3,
+        "ry": 907.3
+      },
+      "credit": {
+        "library": "NASA Image and Video Library",
+        "title": "Apollo 11 goodwill messages disc (silicon, made by the process used for microelectronic circuits)",
+        "maker": "NASA Johnson Space Center",
+        "date": "July 1969",
+        "licence": "Public domain (NASA)",
+        "page": "https://images.nasa.gov/details/S69-39148"
+      }
+    },
+    {
+      "id": "petri",
+      "frames": 10,
+      "radius": [0.38, 0.36],
+      "ease": "linear",
+      "spin": -5,
+      "mask": {
+        "type": "iris",
+        "edge": 1.03,
+        "feather": 0.02
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "commons",
+        "id": "File:15985 lores.jpg",
+        "width": 3840,
+        "size": [700, 766]
+      },
+      "circle": {
+        "cx": 339.2,
+        "cy": 330.5,
+        "rx": 288.9,
+        "ry": 288.9
+      },
+      "credit": {
+        "library": "CDC Public Health Image Library (via Wikimedia Commons)",
+        "title": "Petri dish culture of Campylobacter jejuni",
+        "maker": "CDC / Sheila Mitchell",
+        "date": "1979",
+        "licence": "Public domain (US government work)",
+        "page": "https://commons.wikimedia.org/wiki/File:15985_lores.jpg"
+      }
+    },
+    {
+      "id": "dna",
+      "frames": 10,
+      "radius": [0.36, 0.38],
+      "ease": "linear",
+      "spin": 6,
+      "mask": {
+        "type": "iris",
+        "edge": 1,
+        "feather": 0.03
+      },
+      "exposure": 0.8,
+      "source": {
+        "kind": "nasa",
+        "id": "0300202",
+        "size": [1776, 1650]
+      },
+      "circle": {
+        "cx": 405.9,
+        "cy": 847.4,
+        "rx": 327.3,
+        "ry": 327.3
+      },
+      "credit": {
+        "library": "NASA Image and Video Library",
+        "title": "Biotechnology: the DNA double helix",
+        "maker": "NASA Marshall Space Flight Center",
+        "date": "2003",
+        "licence": "Public domain (NASA)",
+        "page": "https://images.nasa.gov/details/0300202"
+      }
+    },
+    {
+      "id": "neuron",
+      "frames": 10,
+      "radius": [0.38, 0.36],
+      "ease": "linear",
+      "spin": -4,
+      "mask": {
+        "type": "iris",
+        "edge": 1,
+        "feather": 0.03
+      },
+      "exposure": 0.6,
+      "source": {
+        "kind": "commons",
+        "id": "File:Cajal - a purkinje neuron from the human cerebellum.jpg",
+        "width": 3840,
+        "size": [720, 1024]
+      },
+      "circle": {
+        "cx": 360,
+        "cy": 560,
+        "rx": 330,
+        "ry": 330
+      },
+      "credit": {
+        "library": "Wikimedia Commons (Cajal Institute, CSIC, Madrid)",
+        "title": "A Purkinje neuron from the human cerebellum",
+        "maker": "Santiago Ramón y Cajal",
+        "date": "ca. 1900",
+        "licence": "Public domain (age)",
+        "page": "https://commons.wikimedia.org/wiki/File:Cajal_-_a_purkinje_neuron_from_the_human_cerebellum.jpg"
+      }
+    },
+    {
+      "id": "eye",
+      "frames": 14,
+      "radius": [0.36, 0.38],
+      "ease": "linear",
+      "spin": 3,
+      "mask": {
+        "type": "iris",
+        "edge": 1.13,
+        "feather": 0.02
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "met",
+        "id": 19568,
+        "size": [3200, 4000]
+      },
+      "circle": {
+        "cx": 1554.3,
+        "cy": 2285.7,
+        "rx": 954.3,
+        "ry": 954.3
+      },
+      "credit": {
+        "library": "The Metropolitan Museum of Art",
+        "title": "Lover's Eye locket",
+        "maker": "Probably British",
+        "date": "ca. 1840",
+        "licence": "Public domain (The Met Open Access, CC0)",
+        "page": "https://www.metmuseum.org/art/collection/search/19568"
+      }
+    },
+    {
+      "id": "mandala",
+      "frames": 14,
+      "radius": [0.38, 0.36],
+      "ease": "linear",
+      "spin": -5,
+      "mask": {
+        "type": "iris",
+        "edge": 1,
+        "feather": 0.02
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "met",
+        "id": 37802,
+        "size": [2802, 3311]
+      },
+      "circle": {
+        "cx": 1494.7,
+        "cy": 1665,
+        "rx": 1248.7,
+        "ry": 1248.7
+      },
+      "credit": {
+        "library": "The Metropolitan Museum of Art",
+        "title": "Mandala of Jnanadakini",
+        "maker": "Tibet",
+        "date": "late 14th century",
+        "licence": "Public domain (The Met Open Access, CC0)",
+        "page": "https://www.metmuseum.org/art/collection/search/37802"
+      }
+    },
+    {
+      "id": "crowd",
+      "frames": 12,
+      "radius": [0.36, 0.38],
+      "ease": "linear",
+      "spin": 4,
+      "mask": {
+        "type": "iris",
+        "edge": 1,
+        "feather": 0.03
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "commons",
+        "id": "File:V-J Day Times Square NYWTS.jpg",
+        "width": 3840,
+        "size": [3687, 3001]
+      },
+      "circle": {
+        "cx": 1843.5,
+        "cy": 1653.9,
+        "rx": 1264.1,
+        "ry": 1264.1
+      },
+      "credit": {
+        "library": "Library of Congress, New York World-Telegram & Sun Collection (via Wikimedia Commons)",
+        "title": "Crowd in Times Square on V-J Day at the announcement of the Japanese surrender",
+        "maker": "Dick DeMarsico, World-Telegram",
+        "date": "14 August 1945",
+        "licence": "Public domain (no known restrictions; Library of Congress)",
+        "page": "https://hdl.loc.gov/loc.pnp/cph.3c19650"
+      }
+    },
+    {
+      "id": "mine",
+      "frames": 12,
+      "radius": [0.38, 0.36],
+      "ease": "linear",
+      "spin": -3,
+      "mask": {
+        "type": "iris",
+        "edge": 1.8,
+        "feather": 0.6,
+        "fade": 0.08
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "nasa",
+        "id": "iss015e29867",
+        "size": [3032, 2064]
+      },
+      "circle": {
+        "cx": 1390.4,
+        "cy": 970.2,
+        "rx": 389.8,
+        "ry": 389.8
+      },
+      "credit": {
+        "library": "NASA Image and Video Library",
+        "title": "Bingham Canyon Mine, Utah, from the International Space Station",
+        "maker": "Expedition 15 crew, NASA",
+        "date": "20 September 2007",
+        "licence": "Public domain (NASA)",
+        "page": "https://images.nasa.gov/details/iss015e29867"
+      }
+    },
+    {
+      "id": "sun",
+      "frames": 12,
+      "radius": [0.36, 0.38],
+      "ease": "linear",
+      "spin": 4,
+      "mask": {
+        "type": "iris",
+        "edge": 1.2,
+        "feather": 0.12
+      },
+      "exposure": 0.8,
+      "source": {
+        "kind": "nasa",
+        "id": "GSFC_20171208_Archive_e001770",
+        "size": [2048, 1918]
+      },
+      "circle": {
+        "cx": 1029.9,
+        "cy": 933.3,
+        "rx": 763.6,
+        "ry": 763.6
+      },
+      "credit": {
+        "library": "NASA Image and Video Library",
+        "title": "The Sun with a prominence eruption, seen by the Solar Dynamics Observatory",
+        "maker": "NASA Goddard Space Flight Center / SDO",
+        "date": "16 April 2012",
+        "licence": "Public domain (NASA)",
+        "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001770"
+      }
+    },
+    {
+      "id": "moon",
+      "frames": 12,
+      "radius": [0.38, 0.36],
+      "ease": "linear",
+      "spin": -3,
+      "mask": {
+        "type": "iris",
+        "edge": 1.01,
+        "feather": 0.01
+      },
+      "exposure": 0.85,
+      "source": {
+        "kind": "nasa",
+        "id": "GSFC_20171208_Archive_e000868",
+        "size": [3240, 3240]
+      },
+      "circle": {
+        "cx": 1620,
+        "cy": 1620,
+        "rx": 1374.7,
+        "ry": 1374.7
+      },
+      "credit": {
+        "library": "NASA Image and Video Library",
+        "title": "Full Moon, from Lunar Reconnaissance Orbiter data",
+        "maker": "NASA Goddard Space Flight Center's Scientific Visualization Studio",
+        "date": "2017",
+        "licence": "Public domain (NASA)",
+        "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000868"
+      }
+    },
+    {
+      "id": "blackhole",
+      "frames": 18,
+      "radius": [0.36, 0.36],
+      "ease": "linear",
+      "spin": 10,
+      "mask": {
+        "type": "iris",
+        "edge": 1.7,
+        "feather": 0.5
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "commons",
+        "id": "File:Swift J1644+57 black hole illustration.jpg",
+        "width": 3840,
+        "size": [3840, 2161]
+      },
+      "circle": {
+        "cx": 1376.9,
+        "cy": 1091.7,
+        "rx": 537.6,
+        "ry": 537.6
+      },
+      "credit": {
+        "library": "NASA Goddard Space Flight Center (via Wikimedia Commons)",
+        "title": "Illustration of the black hole of Swift J1644+57 tearing apart a star",
+        "maker": "NASA Goddard Space Flight Center",
+        "date": "2011",
+        "licence": "Public domain (NASA)",
+        "page": "https://commons.wikimedia.org/wiki/File:Swift_J1644%2B57_black_hole_illustration.jpg"
+      }
+    },
+    {
+      "id": "earth",
+      "frames": 26,
+      "radius": [0.36, 0.4],
+      "ease": "linear",
+      "spin": 3,
+      "mask": {
+        "type": "iris",
+        "edge": 1.02,
+        "feather": 0.02
+      },
+      "exposure": 0.8,
+      "source": {
+        "kind": "nasa",
+        "id": "as17-148-22727",
+        "size": [4579, 4579]
+      },
+      "circle": {
+        "cx": 2335.3,
+        "cy": 2309.1,
+        "rx": 1556.9,
+        "ry": 1556.9
+      },
+      "credit": {
+        "library": "NASA Image and Video Library",
+        "title": "View of the Earth seen by the Apollo 17 crew traveling toward the moon",
+        "maker": "Apollo 17 crew, NASA",
+        "date": "7 December 1972",
+        "licence": "Public domain (NASA)",
+        "page": "https://images.nasa.gov/details/as17-148-22727"
+      }
+    },
+    {
+      "id": "hyderabad",
+      "frames": 48,
+      "radius": [0.4, 0.33],
+      "ease": "inOut",
+      "spin": -2,
+      "mask": {
+        "type": "iris",
+        "edge": 2,
+        "feather": 0.7,
+        "fade": 0.08
+      },
+      "exposure": 1,
+      "source": {
+        "kind": "nasa",
+        "id": "iss066e154504",
+        "size": [5568, 3712]
+      },
+      "circle": {
+        "cx": 2804,
+        "cy": 1540,
+        "rx": 1336,
+        "ry": 1384
+      },
+      "credit": {
+        "library": "NASA Image and Video Library",
+        "title": "The city lights of Hyderabad, India, bordered by Nehru Outer Ring Road, from the International Space Station",
+        "maker": "Expedition 66 crew, NASA",
+        "date": "27 February 2022",
+        "licence": "Public domain (NASA)",
+        "page": "https://images.nasa.gov/details/iss066e154504"
+      }
+    }
+  ]
+}

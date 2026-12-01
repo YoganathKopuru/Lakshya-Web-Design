@@ -180,9 +180,7 @@ export function DeliveryConsole() {
         >
           <div className={styles.chartHead}>
             <span className={styles.label}>Delivery journey</span>
-            <span className={styles.note}>
-              From first idea to lasting impact
-            </span>
+            <span className={styles.note}>How a project takes shape</span>
           </div>
           <div className={styles.plot}>
             <svg

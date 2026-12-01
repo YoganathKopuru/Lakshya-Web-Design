@@ -40,15 +40,15 @@ export function HomeHero() {
           </Curtain>
         </h1>
         <p className={styles.description}>
-          For businesses modernizing operations, building connected products or
-          expanding their technical teams.
+          We build software, connect devices, and bring operational data
+          together for the teams that run your business.
         </p>
         <div className={styles.actions}>
           <Link className={styles.primary} href="/contact/">
             Discuss your project <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link className={styles.secondary} href="/services/">
-            Explore expertise
+          <Link className={styles.secondary} href="/work/">
+            Explore our work
           </Link>
         </div>
       </div>

@@ -3,17 +3,17 @@ test('Other is preserved in prepared enquiries and query preselection', async ({
   page,
 }) => {
   await page.goto('/contact/?service=other');
-  const services = page.getByRole('combobox', { name: /interested in/ });
+  const services = page.getByRole('combobox', { name: /help with/ });
   await expect(services).toHaveValue('other');
   await expect(services.locator('option[value="other"]')).toHaveText('Other');
-  await page.getByLabel('Your name *').fill('QA Person');
+  await page.getByLabel('Full name *').fill('QA Person');
   await page.getByLabel('Work email *').fill('qa@example.com');
-  await page.getByLabel('Company *').fill('QA Company');
+  await page.getByLabel('Company or organization *').fill('QA Company');
   await page
-    .getByLabel('Your project or challenge *')
+    .getByLabel('What are you working on? *')
     .fill('An enquiry outside the listed service categories.');
-  await page.getByRole('button', { name: 'Prepare enquiry' }).click();
-  await expect(page.getByLabel('Your prepared enquiry')).toHaveValue(
+  await page.getByRole('button', { name: 'Preview my enquiry' }).click();
+  await expect(page.getByLabel('Review your email draft')).toHaveValue(
     /Subject: Website enquiry \| Other[\s\S]*Service: Other/,
   );
   await expect(
@@ -24,43 +24,75 @@ test('Other is preserved in prepared enquiries and query preselection', async ({
     page.getByRole('link', { name: 'Open email draft' }),
   ).toHaveCount(0);
 });
+test('each enquiry field explains what to enter', async ({ page }) => {
+  await page.goto('/contact/');
+  for (const [label, help] of [
+    ['Full name *', 'The name we should use when replying.'],
+    ['Work email *', 'Where we can reply to your enquiry.'],
+    ['Company or organization *', 'Enter the name your team uses.'],
+    [
+      'Phone number (optional)',
+      'Include your country code if you’d welcome a call.',
+    ],
+    [
+      'What are you working on? *',
+      'Describe the current workflow, where it gets difficult, and what a better result would look like. A few sentences are enough.',
+    ],
+  ])
+    await expect(page.getByLabel(label)).toHaveAccessibleDescription(help);
+  await expect(
+    page.getByRole('combobox', { name: 'What would you like help with?' }),
+  ).toHaveValue('');
+  await expect(page.locator('select option').first()).toHaveText(
+    'Help me choose a service',
+  );
+  // An error joins the helper in the field's description. Submit only once
+  // the page is interactive, or a slow browser submits the bare form.
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'ready', {
+    timeout: 20000,
+  });
+  await page.getByRole('button', { name: 'Preview my enquiry' }).click();
+  await expect(page.getByLabel('Full name *')).toHaveAccessibleDescription(
+    'The name we should use when replying. Please enter your name.',
+  );
+});
 test('draft edits invalidate stale email and trim whitespace', async ({
   page,
 }) => {
   await page.goto('/contact/?service=software-engineering');
-  await expect(
-    page.getByRole('combobox', { name: /interested in/ }),
-  ).toHaveValue('software-engineering');
-  await page.getByLabel('Your name *').fill('   ');
+  await expect(page.getByRole('combobox', { name: /help with/ })).toHaveValue(
+    'software-engineering',
+  );
+  await page.getByLabel('Full name *').fill('   ');
   await page.getByLabel('Work email *').fill('qa@example.com');
-  await page.getByLabel('Company *').fill('QA Company');
+  await page.getByLabel('Company or organization *').fill('QA Company');
   await page
-    .getByLabel('Your project or challenge *')
+    .getByLabel('What are you working on? *')
     .fill('A meaningful test enquiry.');
-  await page.getByRole('button', { name: 'Prepare enquiry' }).click();
+  await page.getByRole('button', { name: 'Preview my enquiry' }).click();
   await expect(
     page.getByRole('link', { name: 'Open email draft' }),
   ).toHaveCount(0);
   await expect(
     page.getByText('Please enter your name.', { exact: true }),
   ).toBeVisible();
-  await page.getByLabel('Your name *').fill(' QA Person ');
-  await page.getByRole('button', { name: 'Prepare enquiry' }).click();
-  await expect(page.getByLabel('Your prepared enquiry')).toHaveValue(
+  await page.getByLabel('Full name *').fill(' QA Person ');
+  await page.getByRole('button', { name: 'Preview my enquiry' }).click();
+  await expect(page.getByLabel('Review your email draft')).toHaveValue(
     /Name: QA Person/,
   );
   await page
-    .getByLabel('Your project or challenge *')
+    .getByLabel('What are you working on? *')
     .fill('An updated enquiry message.');
   await expect(
     page.getByRole('link', { name: 'Open email draft' }),
   ).toHaveCount(0);
-  await page.getByRole('button', { name: 'Prepare enquiry' }).click();
-  await expect(page.getByLabel('Your prepared enquiry')).toHaveValue(
+  await page.getByRole('button', { name: 'Preview my enquiry' }).click();
+  await expect(page.getByLabel('Review your email draft')).toHaveValue(
     /An updated enquiry message/,
   );
   await page
-    .getByRole('combobox', { name: /interested in/ })
+    .getByRole('combobox', { name: /help with/ })
     .selectOption('ai-data');
   await expect(
     page.getByRole('link', { name: 'Open email draft' }),

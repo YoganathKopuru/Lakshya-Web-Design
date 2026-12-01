@@ -20,8 +20,8 @@ export default function Contact() {
           </Curtain>
         </h1>
         <p>
-          An idea to explore, a system to improve, or a team to build. We’d like
-          to hear about it.
+          Share a short outline of your project or staffing need. You can review
+          your enquiry here before sending it through your email app.
         </p>
       </section>
       <section className="section wrap">

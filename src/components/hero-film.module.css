@@ -10,7 +10,12 @@
    closed at both ends), so the film is hidden between the words whichever
    way the page arrives: from above or from below, the line comes first and
    the film opens out of it. Without the motion layer (or with reduced
-   motion) the scene is a still, open frame. */
+   motion) the scene is a still, open frame.
+
+   The film is composed for this: every shot is matched on one circle at
+   the centre of the frame, so the capsule looks straight into the first
+   instrument, and the film keeps a quieter band across the middle for the
+   line. */
 .film {
   --reveal: 1;
   --grow: 1;
@@ -61,29 +66,49 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  scale: calc(1.18 - var(--grow) * 0.18);
+  /* A touch smaller while closed, settling to full size as it opens. */
+  scale: calc(0.9 + var(--grow) * 0.1);
 }
+/* A soft band behind the line and its caption, light elsewhere, so the
+   instruments stay clear above and below it. */
 .shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    #05060f8c 0%,
-    #05060f1f 36%,
-    #05060f33 62%,
-    #05060fd9 100%
+    #05060f66 0%,
+    #05060f00 16%,
+    #05060f00 30%,
+    #05060f8c 42%,
+    #05060f9e 50%,
+    #05060fa6 58%,
+    #05060f80 66%,
+    #05060f00 76%,
+    #05060f00 86%,
+    #05060f80 100%
   );
-  opacity: calc(0.3 + var(--grow) * 0.7);
+  opacity: var(--grow);
 }
+/* The sources, small and out of the way: it keeps a margin on both sides
+   when it wraps on a phone, and on a very short window (where it would meet
+   the caption) it steps aside; the full credits are in the film's notes. */
 .credit {
   position: absolute;
   right: calc(var(--edge) + 14px);
   bottom: calc(var(--edge) + 14px);
+  max-width: calc(100% - 2 * (var(--edge) + 14px));
   padding: 3px 8px;
   border-radius: 6px;
   background: #05060fcc;
   color: #e6eaff;
   font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+}
+@media (max-height: 360px) {
+  .credit {
+    display: none;
+  }
 }
 
 /* The line: one sentence while the film is hidden, two halves either side
@@ -123,15 +148,23 @@
   left: calc(50% + var(--offset));
   color: #c9efdb;
 }
+/* The caption sits in the same quiet band, just under the line. */
 .caption {
   --show: clamp(0, (var(--grow) - 0.72) * 4, 1);
   position: absolute;
+  top: calc(50% + clamp(36px, 5.2vw, 92px) * 0.82);
   right: 0;
-  bottom: max(9vh, 56px);
   left: 0;
-  color: #d9e1ff;
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: content-box;
+  color: #e4e9ff;
   font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.5;
   text-align: center;
+  text-shadow: 0 2px 14px #05060fcc;
+  text-wrap: balance;
   opacity: var(--show);
   translate: 0 calc((1 - var(--show)) * 16px);
 }
@@ -172,6 +205,10 @@
   }
   .after {
     top: calc(0.08em + var(--part) * (var(--cap-h) + 14px));
+  }
+  .caption {
+    top: calc(50% + clamp(34px, 10.5vw, 52px) * 1.32);
+    max-width: 28ch;
   }
 }
 

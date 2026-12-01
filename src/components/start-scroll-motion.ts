@@ -350,8 +350,10 @@ export function startScrollMotion(root: HTMLElement) {
         const grow = smoothstep(depth, 0.46, 0.86);
         film.style.setProperty('--reveal', reveal.toFixed(4));
         film.style.setProperty('--grow', grow.toFixed(4));
-        // The footage plays only while some of it shows (hero-film.tsx).
+        // The footage plays only while some of it shows, and its story
+        // starts once the frame is opening (hero-film.tsx).
         film.toggleAttribute('data-showing', reveal > 0.001);
+        film.toggleAttribute('data-opening', grow > 0.3);
       };
       gsap.to(scene, {
         progress: 1,
@@ -370,6 +372,7 @@ export function startScrollMotion(root: HTMLElement) {
         film.style.removeProperty('--reveal');
         film.style.removeProperty('--grow');
         film.removeAttribute('data-showing');
+        film.removeAttribute('data-opening');
       };
     });
   });

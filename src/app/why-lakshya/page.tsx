@@ -56,8 +56,9 @@ export default function WhyLakshya() {
           </Curtain>
         </h1>
         <p>
-          Technology is only the beginning. Find the people, capabilities and
-          conversation that move your next chapter forward.
+          Choose the conversation that fits your situation, whether you’re
+          planning a project, looking for technical capacity, or exploring a
+          career.
         </p>
       </section>
       <section

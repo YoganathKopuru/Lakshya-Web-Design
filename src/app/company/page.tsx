@@ -23,9 +23,8 @@ export default function Company() {
           </Curtain>
         </h1>
         <p>
-          Lakshya Software Technologies brings IT services, engineering and
-          talent together to help organizations turn their ambitions into
-          working solutions.
+          Lakshya Software Technologies is based in Hyderabad. Our teams work
+          across business software, data, silicon, and connected devices.
         </p>
       </section>
       <section className="section wrap">

@@ -171,6 +171,7 @@ test('the film stays hidden between the words at both ends of its scroll', async
         reveal: parseFloat(style.getPropertyValue('--reveal')),
         grow: parseFloat(style.getPropertyValue('--grow')),
         showing: element.hasAttribute('data-showing'),
+        opening: element.hasAttribute('data-opening'),
       };
     });
   // Scrolls to a point along the film's runway (0 start, 1 end).
@@ -185,9 +186,15 @@ test('the film stays hidden between the words at both ends of its scroll', async
         }),
       at,
     );
-  const hidden = { reveal: 0, grow: 0, showing: false };
+  const hidden = { reveal: 0, grow: 0, showing: false, opening: false };
   await expect(film.getByRole('heading', { level: 2 })).toHaveText(
     'Technology, with purpose.',
+  );
+  await expect(film).toContainText(
+    'People have always built instruments to understand their world. We still do.',
+  );
+  await expect(film).toContainText(
+    'Public domain & CC0: The Met · Smithsonian · Library of Congress · NASA · Wikimedia Commons',
   );
   // Arriving from above, the line comes first and the film is hidden.
   await scrollAlong(0);
@@ -196,7 +203,7 @@ test('the film stays hidden between the words at both ends of its scroll', async
   await scrollAlong(0.5);
   await expect
     .poll(scene, { timeout: 10000 })
-    .toEqual({ reveal: 1, grow: 1, showing: true });
+    .toEqual({ reveal: 1, grow: 1, showing: true, opening: true });
   // At the far end it has closed back into the line, so arriving from
   // below (scrolling back up) the line comes first as well.
   await scrollAlong(1);
@@ -207,10 +214,14 @@ test('the film stays hidden between the words at both ends of its scroll', async
     .poll(async () => (await scene()).reveal, { timeout: 10000 })
     .toBeGreaterThan(0.7);
   expect((await scene()).grow).toBe(0);
+  // The narrow opening holds on the astrolabe: the film waits for the frame.
+  expect((await scene()).opening).toBe(false);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
   await expect(film.locator('video')).toHaveCount(0);
-  await expect.poll(scene).toEqual({ reveal: 1, grow: 1, showing: false });
+  await expect
+    .poll(scene)
+    .toEqual({ reveal: 1, grow: 1, showing: false, opening: false });
 });
 
 test('content reveals again when scrolling back up', async ({ page }) => {
@@ -286,4 +297,30 @@ test('inner heroes carry their own line art in both themes', async ({
       (element) => getComputedStyle(element, '::before').display,
     ),
   ).toBe('none');
+});
+
+test('tall screens get the film composed for them', async ({
+  page,
+  request,
+}) => {
+  for (const [size, cut] of [
+    [{ width: 1280, height: 800 }, 'instruments'],
+    [{ width: 390, height: 844 }, 'instruments-portrait'],
+  ] as const) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const video = page.locator('[data-film] video');
+    await expect(video).toHaveAttribute('src', `/${cut}.mp4`);
+    await expect(video).toHaveAttribute('poster', `/${cut}.webp`);
+    for (const type of ['mp4', 'webp'])
+      expect((await request.get(`/${cut}.${type}`)).status()).toBe(200);
+  }
+  // Without motion the matching opening still stands in for the film.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  const still = page.locator('[data-film] img');
+  await still.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => still.evaluate((image: HTMLImageElement) => image.currentSrc))
+    .toMatch(/instruments-portrait\.webp$/);
 });
