@@ -12,14 +12,12 @@ export function CareersInvitation() {
       <div className={styles.copy} data-reveal-part>
         <span className="eyebrow">GOOD PEOPLE. MEANINGFUL WORK.</span>
         <h2>
-          Your next chapter
+          What do you
           <br />
-          could start here.
+          like solving?
         </h2>
         <p>
-          Bring your curiosity. Find your direction.
-          <br />
-          Build something that matters.
+          Explore work across software, data, silicon, and connected devices.
         </p>
         <Link href="/careers/" className={styles.link}>
           Explore careers at Lakshya{' '}

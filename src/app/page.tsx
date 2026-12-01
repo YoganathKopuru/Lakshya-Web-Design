@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/site-metadata';
 import { HomeHero } from '@/components/home-hero';
+import { HeroFilm } from '@/components/hero-film';
 import { ServicePlacards } from '@/components/service-placards';
 import { ContactBand } from '@/components/chrome';
 import { DeliveryExperience } from '@/components/delivery-experience';
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <main id="main">
       <HomeHero />
+      <HeroFilm />
       <Manifesto />
       <section className="section wrap" id="expertise">
         <div className="section-head" data-reveal>
@@ -21,15 +23,14 @@ export default function Home() {
               01 — OUR EXPERTISE
             </span>
             <h2 data-reveal-part>
-              Big-picture thinking.
+              Start with the part
               <br />
-              <span className="muted">Deep technical expertise.</span>
+              <span className="muted">that needs attention.</span>
             </h2>
           </div>
           <p data-reveal-part>
-            One technology partner. A connected range of capabilities.
-            <br />
-            Built around where you are—and where you want to go.
+            Explore eight disciplines spanning silicon, software, operations,
+            and technical teams.
           </p>
         </div>
         <ServicePlacards />

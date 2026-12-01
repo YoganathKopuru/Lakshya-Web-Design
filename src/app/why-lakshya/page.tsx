@@ -3,6 +3,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/site-metadata';
 import { ContactBand } from '@/components/chrome';
 import { PeopleStory } from '@/components/people-story';
+import { Curtain } from '@/components/curtain';
+import { HeroArt } from '@/components/hero-art';
+import { HeroAurora } from '@/components/hero-aurora';
 export const metadata = pageMetadata(
   'Why Lakshya',
   'Find your starting point with Lakshya: technology, careers and collaboration.',
@@ -42,15 +45,20 @@ export default function WhyLakshya() {
   return (
     <main id="main">
       <section className="page-hero wrap story-hero">
+        <HeroAurora />
+        <HeroArt variant="converge" />
         <span className="eyebrow">WHY LAKSHYA</span>
         <h1>
-          Different starting points.
-          <br />
-          <span className="muted">Shared possibility.</span>
+          <Curtain>
+            Different starting points.
+            <br />
+            <span className="muted">Shared possibility.</span>
+          </Curtain>
         </h1>
         <p>
-          Technology is only the beginning. Find the people, capabilities and
-          conversation that move your next chapter forward.
+          Choose the conversation that fits your situation, whether you’re
+          planning a project, looking for technical capacity, or exploring a
+          career.
         </p>
       </section>
       <section

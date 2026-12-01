@@ -35,13 +35,13 @@ export function ClosingContact() {
         <div className={styles.copy} data-reveal-part>
           <span className={styles.eyebrow}>YOUR NEXT CHAPTER</span>
           <h2>
-            Have a challenge?
+            Where is work
             <br />
-            Let’s build what’s next.
+            getting stuck?
           </h2>
           <p>
-            An idea to explore. A system to improve.
-            <br />A conversation is a good place to start.
+            Tell us what happens today and what you’d like your team to do
+            differently.
           </p>
         </div>
         <div className={styles.action} data-reveal-part>

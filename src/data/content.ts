@@ -10,12 +10,20 @@ export const office = {
 export const services = [
   {
     slug: 'ai-data',
+    explore: 'Explore AI & data engineering',
+    question: 'Which regular decision still waits on scattered data?',
+    next: {
+      heading: 'Follow one AI-assisted support request.',
+      label: 'See the AI workflow example',
+      href: '/#ai-in-motion',
+    },
+    related: ['software-engineering', 'cloud-devops'],
     name: 'AI & Data Engineering',
     short: 'AI & data',
     icon: 'sparkles',
     intro: 'Bring intelligence into the way your business works.',
     description:
-      'Explore generative AI, intelligent automation and data platforms built around real business challenges.',
+      'Bring scattered data into a usable flow, then build analytics or AI around a decision your team makes regularly.',
     tags: ['Generative AI', 'Agentic workflows', 'Data engineering'],
     areas: [
       'Enterprise knowledge & RAG',
@@ -28,12 +36,20 @@ export const services = [
   },
   {
     slug: 'software-engineering',
+    explore: 'Explore software engineering',
+    question: 'Where do people work around the software they rely on?',
+    next: {
+      heading: 'Follow a multi-step internal process.',
+      label: 'See the workflow automation example',
+      href: '/work/#workflow',
+    },
+    related: ['quality-managed-services', 'cloud-devops'],
     name: 'Software Engineering',
     short: 'Software',
     icon: 'code',
     intro: 'Build software that moves your business forward.',
     description:
-      'Purpose-built web, mobile and enterprise applications, from first idea to everyday operation.',
+      'Build and modernize the applications people rely on, from the interface they use to the services and integrations behind it.',
     tags: ['Web & mobile', 'APIs', 'Modernization'],
     areas: [
       'Custom application development',
@@ -46,12 +62,20 @@ export const services = [
   },
   {
     slug: 'enterprise-platforms',
+    explore: 'Explore enterprise platforms',
+    question: 'Where does the same record get typed in twice?',
+    next: {
+      heading: 'Follow a record off the factory floor.',
+      label: 'Follow the manufacturing ERP story',
+      href: '/work/#manufacturing',
+    },
+    related: ['software-engineering', 'ai-data'],
     name: 'Enterprise Platforms',
     short: 'Enterprise',
     icon: 'layers',
     intro: 'Connect your systems. Simplify your operations.',
     description:
-      'ERP, CRM and business platforms aligned with the way your teams work.',
+      'Connect finance, people, inventory, and customer workflows so information follows the work from one team to the next.',
     tags: ['ERP & CRM', 'Zoho', 'Salesforce'],
     areas: [
       'ERP implementation',
@@ -64,12 +88,20 @@ export const services = [
   },
   {
     slug: 'cloud-devops',
+    explore: 'Explore cloud & DevOps',
+    question: 'Which step makes a release risky today?',
+    next: {
+      heading: 'See where a release sits in delivery.',
+      label: 'See our delivery approach',
+      href: '/#approach',
+    },
+    related: ['software-engineering', 'quality-managed-services'],
     name: 'Cloud & DevOps',
     short: 'Cloud',
     icon: 'cloud',
     intro: 'Create a stronger foundation for what comes next.',
     description:
-      'Cloud infrastructure, deployment automation and operations for evolving applications.',
+      'Make releases repeatable, environments consistent, and production issues easier for engineers to trace.',
     tags: ['Cloud migration', 'CI/CD', 'Infrastructure'],
     areas: [
       'Cloud architecture & migration',
@@ -82,12 +114,20 @@ export const services = [
   },
   {
     slug: 'semiconductor-vlsi',
+    explore: 'Explore semiconductor & VLSI',
+    question: 'Where do function, timing and integration stop agreeing?',
+    next: {
+      heading: 'Plan the specialist skills your program needs.',
+      label: 'Explore talent solutions',
+      href: '/services/talent-solutions/',
+    },
+    related: ['embedded-iot', 'quality-managed-services'],
     name: 'Semiconductor & VLSI',
     short: 'Semiconductor',
     icon: 'cpu',
     intro: 'Engineering at the heart of intelligent systems.',
     description:
-      'Explore silicon design, verification and engineering support for semiconductor programs.',
+      'Bring design and verification expertise to the stages of chip development where functionality, timing, and integration need to agree.',
     tags: ['VLSI', 'Verification', 'Silicon design'],
     areas: [
       'Design engineering support',
@@ -100,12 +140,20 @@ export const services = [
   },
   {
     slug: 'embedded-iot',
+    explore: 'Explore embedded systems & IoT',
+    question: 'Where does the device lose contact with the application?',
+    next: {
+      heading: 'Follow the connection into the cloud.',
+      label: 'Explore cloud & DevOps',
+      href: '/services/cloud-devops/',
+    },
+    related: ['semiconductor-vlsi', 'ai-data'],
     name: 'Embedded Systems & IoT',
     short: 'Embedded & IoT',
     icon: 'radio',
     intro: 'Connect the physical world with digital possibility.',
     description:
-      'Embedded software, connected systems and device-to-cloud integration.',
+      'Connect sensors, firmware, and applications so a physical event can be measured, understood, and acted on.',
     tags: ['Firmware', 'IoT', 'Connected systems'],
     areas: [
       'Embedded software development',
@@ -118,12 +166,20 @@ export const services = [
   },
   {
     slug: 'quality-managed-services',
+    explore: 'Explore quality & managed services',
+    question: 'Which issue keeps coming back after it’s been fixed?',
+    next: {
+      heading: 'See monitoring in an operational setting.',
+      label: 'See the healthcare monitoring example',
+      href: '/work/#healthcare',
+    },
+    related: ['cloud-devops', 'software-engineering'],
     name: 'Quality & Managed Services',
     short: 'Quality & IT',
     icon: 'shield',
     intro: 'Keep technology dependable, every day.',
     description:
-      'Software assurance, IT infrastructure and support shaped around your operational needs.',
+      'Test the journeys users depend on, monitor systems in operation, and give recurring issues a clear path to resolution.',
     tags: ['Quality assurance', 'IT support', 'Managed services'],
     areas: [
       'Software testing & assurance',
@@ -136,12 +192,20 @@ export const services = [
   },
   {
     slug: 'talent-solutions',
+    explore: 'Explore talent solutions',
+    question: 'Which skill is your project waiting on?',
+    next: {
+      heading: 'See the disciplines behind the roles.',
+      label: 'Explore all eight disciplines',
+      href: '/services/',
+    },
+    related: ['semiconductor-vlsi', 'embedded-iot'],
     name: 'Talent Solutions',
     short: 'Talent',
     icon: 'users',
     intro: 'The right expertise for your next challenge.',
     description:
-      'Technical talent and engineering teams that complement your delivery capabilities.',
+      'Define the technical skills your project needs and find specialists who can contribute at its current stage.',
     tags: ['IT staffing', 'Specialist teams', 'Engineering talent'],
     areas: [
       'Technical staffing',

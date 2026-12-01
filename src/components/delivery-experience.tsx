@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { projectAreas } from '@/data/content';
 import { ProjectVisual } from './visuals';
+import { MagnetField } from './magnet-field';
 import styles from './delivery-experience.module.css';
 
 const journeys = [
@@ -12,15 +13,20 @@ const journeys = [
 
 export function DeliveryExperience() {
   return (
-    <section className="section wrap" id="delivery">
+    <section className={`section wrap ${styles.section}`} id="delivery">
+      <MagnetField className={styles.field} />
       <div className="section-head">
         <div>
           <span className="eyebrow">02 — DELIVERY EXPERIENCE</span>
           <h2>
-            Technology that connects
+            Where engineering
             <br />
-            <span className="muted">to the real world.</span>
+            <span className="muted">meets daily work.</span>
           </h2>
+          <p className={styles.intro}>
+            Explore how information moves through a factory, a business
+            workflow, and a healthcare operation.
+          </p>
         </div>
         <Link className="text-link" href="/work/">
           Explore our work <ArrowUpRight size={18} />
@@ -33,6 +39,7 @@ export function DeliveryExperience() {
             href={`/work/#${project.type}`}
             key={project.type}
             aria-labelledby={`delivery-${project.type}`}
+            data-cursor="View"
             data-reveal
           >
             <div className={styles.visual} data-editorial-zoom>

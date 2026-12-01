@@ -10,6 +10,10 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { ContactBand } from '@/components/chrome';
+import { services } from '@/data/content';
+import { Curtain } from '@/components/curtain';
+import { HeroArt } from '@/components/hero-art';
+import { HeroAurora } from '@/components/hero-aurora';
 
 const industries = [
   {
@@ -17,7 +21,7 @@ const industries = [
     icon: Factory,
     asset: '/industry-factory',
     description:
-      'Connect operations with ERP, inventory workflows and business applications.',
+      'Connect production, stock, and planning records so teams can trace what happened between the shop floor and the ERP.',
     service: 'enterprise-platforms',
   },
   {
@@ -25,7 +29,7 @@ const industries = [
     icon: HeartPulse,
     asset: '/industry-health',
     description:
-      'Bring operational information together with monitoring systems and dashboards.',
+      'Bring monitoring and operational information into a shared view so staff can see what needs attention and coordinate the next step.',
     service: 'software-engineering',
   },
   {
@@ -33,7 +37,7 @@ const industries = [
     icon: Landmark,
     asset: '/industry-civic',
     description:
-      'Simplify internal processes with role-based workflows, automation and auditing.',
+      'Make requests, approvals, and handoffs traceable, with clear responsibilities and an audit trail for each stage.',
     service: 'software-engineering',
   },
   {
@@ -41,19 +45,23 @@ const industries = [
     icon: Building2,
     asset: '/engineering-team',
     description:
-      'Support people and operations with HRMS, payroll, CRM and cloud services.',
+      'Connect HR, payroll, customer, and finance workflows so teams can follow a record across the business.',
     service: 'enterprise-platforms',
   },
 ];
 export default function Industries() {
   return (
     <main id="main">
-      <section className="page-hero wrap">
+      <section className="page-hero wrap story-hero">
+        <HeroAurora />
+        <HeroArt variant="skyline" />
         <span className="eyebrow">INDUSTRIES</span>
         <h1>
-          Technology in context.
-          <br />
-          <span className="muted">Your world, understood.</span>
+          <Curtain>
+            Technology in context.
+            <br />
+            <span className="muted">Your world, understood.</span>
+          </Curtain>
         </h1>
         <p>
           Every industry has its own complexity. We begin with your operations
@@ -75,7 +83,8 @@ export default function Industries() {
             <h3>{name}</h3>
             <p>{description}</p>
             <Link className="text-link" href={`/services/${service}/`}>
-              Explore relevant services <ArrowUpRight size={17} />
+              {services.find((s) => s.slug === service)?.explore}{' '}
+              <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </article>
         ))}

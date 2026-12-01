@@ -41,15 +41,15 @@ export function DeliveryJourney() {
           <div>
             <span className="eyebrow">03 — THE LAKSHYA APPROACH</span>
             <h2>
-              From first idea.
+              How a project
               <br />
-              <span>To lasting impact.</span>
+              <span>takes shape.</span>
             </h2>
           </div>
           <div>
             <p>
-              Every challenge is different. Our delivery journey keeps people,
-              purpose and progress connected at every step.
+              Map the current workflow, agree on one useful outcome, then build
+              and test with the people who will use it.
             </p>
             <Link href="/company/" className={styles.link}>
               Get to know Lakshya <ArrowUpRight size={17} />
