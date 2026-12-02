@@ -1,17 +1,24 @@
 # Hosting migration: ChatGPT Sites → Vercel
 
-Status (2026-11-23): the Vercel project `lakshya-web-design` exists in the
-team account, and this branch (commit `ea5e690`) is deployed to production at
-<https://lakshya-web-design.vercel.app>. That deploy was a static upload
-through the Vercel API (the `out/` export plus the repository's headers), the
-same way earlier deploys were made from the CLI. Still to do:
+Status: the repository is ready. Deployments so far have been manual uploads
+rather than builds from GitHub:
 
-- **Vercel Authentication is on for all deployments**, production included, so
-  visitors without a login on the Vercel team see a Vercel sign-in page. Turn
-  it off for production under _Settings → Deployment Protection_ when the site
-  should be public.
-- **The project is not connected to GitHub**, so pushes and pull requests do
-  not deploy. Connect it under _Settings → Git_ (steps 1–3 below still apply).
+- **23 Nov 2026:** commit `ea5e690` was deployed to production as
+  <https://lakshya-web-design.vercel.app> by uploading the static `out/` export
+  through the Vercel REST API (with `trailingSlash` and the repository's
+  headers), the same way earlier deploys were made from the Vercel CLI. That
+  project had Vercel Authentication on for all deployments, production
+  included, so visitors needed a login on the Vercel team.
+- **2 Dec 2026:** that address returns `DEPLOYMENT_NOT_FOUND`, so the
+  deployment or project has since been removed or moved in Vercel.
+
+Before the next deploy, decide where the project lives, then:
+
+- **Connect it to GitHub** (_Settings → Git_, steps 1–3 below), so merges to
+  `main` deploy and pull requests get previews without manual uploads.
+- **Set Deployment Protection deliberately** (_Settings → Deployment
+  Protection_): keep Vercel Authentication on previews, and turn it off for
+  production once the site should be public.
 
 ## Why Vercel
 
