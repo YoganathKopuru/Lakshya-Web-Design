@@ -3,6 +3,55 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Copy } from 'lucide-react';
 import { services } from '@/data/content';
 type Draft = { url: string; text: string };
+
+type Control = {
+  id: string;
+  name: string;
+  'aria-invalid'?: boolean;
+  'aria-describedby'?: string;
+};
+
+function Field({
+  name,
+  label,
+  hint,
+  error,
+  full,
+  children,
+}: {
+  name: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  full?: boolean;
+  children: (control: Control) => React.ReactNode;
+}) {
+  const id = `enquiry-${name}`;
+  const described = [hint && `hint-${name}`, error && `error-${name}`]
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <div className={full ? 'field full' : 'field'}>
+      <label htmlFor={id}>{label}</label>
+      {hint && (
+        <span className="field-hint" id={`hint-${name}`}>
+          {hint}
+        </span>
+      )}
+      {children({
+        id,
+        name,
+        'aria-invalid': error === undefined ? undefined : Boolean(error),
+        'aria-describedby': described || undefined,
+      })}
+      {error && (
+        <span className="field-error" id={`error-${name}`}>
+          {error}
+        </span>
+      )}
+    </div>
+  );
+}
 export function EnquiryForm() {
   const [service, setService] = useState('');
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -23,38 +72,40 @@ export function EnquiryForm() {
       field instanceof HTMLInputElement ||
       field instanceof HTMLTextAreaElement
     )
-      field.setCustomValidity('');
-    if (
-      field instanceof HTMLInputElement ||
-      field instanceof HTMLTextAreaElement
-    )
       setErrors((previous) => ({ ...previous, [field.name]: '' }));
     setDraft(null);
     setCopyStatus('');
   }
+  function validate(form: HTMLFormElement) {
+    const text = (name: string) =>
+      (
+        form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement
+      ).value.trim();
+    const result: Record<string, string> = {};
+    if (!text('name')) result.name = 'Please enter your name.';
+    const email = text('email');
+    if (!email) result.email = 'Please enter your work email.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      result.email = 'Enter an email address like you@company.com.';
+    if (!text('company'))
+      result.company = 'Please enter your company or organization.';
+    if (text('message').length < 10)
+      result.message =
+        'Describe your project in at least 10 characters, excluding surrounding spaces.';
+    return result;
+  }
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const validationErrors: Record<string, string> = {};
-    for (const name of ['name', 'company', 'message']) {
-      const field = form.elements.namedItem(name) as
-        HTMLInputElement | HTMLTextAreaElement;
-      field.setCustomValidity(
-        field.value.trim().length < (name === 'message' ? 10 : 1)
-          ? name === 'message'
-            ? 'Describe your project in at least 10 characters, excluding surrounding spaces.'
-            : `Please enter your ${name}.`
-          : '',
-      );
-    }
-    for (const name of ['name', 'company', 'message']) {
-      const field = form.elements.namedItem(name) as
-        HTMLInputElement | HTMLTextAreaElement;
-      if (field.validationMessage)
-        validationErrors[name] = field.validationMessage;
-    }
+    const validationErrors = validate(form);
     setErrors(validationErrors);
-    if (!form.reportValidity()) return;
+    const firstInvalid = ['name', 'email', 'company', 'message'].find(
+      (name) => validationErrors[name],
+    );
+    if (firstInvalid) {
+      (form.elements.namedItem(firstInvalid) as HTMLElement).focus();
+      return;
+    }
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) || '').trim();
     const label =
@@ -85,108 +136,105 @@ export function EnquiryForm() {
     }
   }
   return (
-    <form className="contact-form" onSubmit={submit} onChange={invalidate}>
-      <h2>What are you working on?</h2>
+    <form
+      className="contact-form"
+      onSubmit={submit}
+      onChange={invalidate}
+      noValidate
+      data-reveal
+    >
+      <h2>Start your enquiry.</h2>
       <p>
-        Share a little about your challenge. This form prepares an email for you
-        to review and send.
+        Fields marked * are needed. This form prepares an email for you to
+        review and send.
       </p>
       <div className="form-grid">
-        <label className="field">
-          Your name *
-          <input
-            name="name"
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'error-name' : undefined}
-            required
-            autoComplete="name"
-            maxLength={100}
-            placeholder="Full name"
-          />
-          {errors.name && (
-            <span className="field-error" id="error-name">
-              {errors.name}
-            </span>
+        <Field
+          name="name"
+          label="Full name *"
+          hint="The name we should use when replying."
+          error={errors.name}
+        >
+          {(control) => (
+            <input {...control} required autoComplete="name" maxLength={100} />
           )}
-        </label>
-        <label className="field">
-          Work email *
-          <input
-            name="email"
-            required
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            placeholder="you@company.com"
-          />
-        </label>
-        <label className="field">
-          Company *
-          <input
-            name="company"
-            aria-invalid={Boolean(errors.company)}
-            aria-describedby={errors.company ? 'error-company' : undefined}
-            required
-            autoComplete="organization"
-            maxLength={150}
-            placeholder="Company name"
-          />
-          {errors.company && (
-            <span className="field-error" id="error-company">
-              {errors.company}
-            </span>
+        </Field>
+        <Field
+          name="email"
+          label="Work email *"
+          hint="Where we can reply to your enquiry."
+          error={errors.email}
+        >
+          {(control) => (
+            <input
+              {...control}
+              required
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              placeholder="you@company.com"
+            />
           )}
-        </label>
-        <label className="field">
-          Phone (optional)
-          <input
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            maxLength={40}
-            placeholder="Phone number"
-          />
-        </label>
-        <label className="field full">
-          I’m interested in
-          <select
-            name="service"
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-          >
-            <option value="">Let’s discuss / general enquiry</option>
-            {services.map((s) => (
-              <option value={s.slug} key={s.slug}>
-                {s.name}
-              </option>
-            ))}
-            <option value="other">Other</option>
-          </select>
-        </label>
-        <label className="field full">
-          Your project or challenge *
-          <textarea
-            name="message"
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? 'error-message' : undefined}
-            required
-            minLength={10}
-            maxLength={4000}
-            placeholder="What would you like to build, improve or explore?"
-          />
-          {errors.message && (
-            <span className="field-error" id="error-message">
-              {errors.message}
-            </span>
+        </Field>
+        <Field
+          name="company"
+          label="Company or organization *"
+          hint="Enter the name your team uses."
+          error={errors.company}
+        >
+          {(control) => (
+            <input
+              {...control}
+              required
+              autoComplete="organization"
+              maxLength={150}
+            />
           )}
-        </label>
+        </Field>
+        <Field
+          name="phone"
+          label="Phone number (optional)"
+          hint="Include your country code if you’d welcome a call."
+        >
+          {(control) => (
+            <input {...control} type="tel" autoComplete="tel" maxLength={40} />
+          )}
+        </Field>
+        <Field name="service" label="What would you like help with?" full>
+          {(control) => (
+            <select
+              {...control}
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+            >
+              <option value="">Help me choose a service</option>
+              {services.map((s) => (
+                <option value={s.slug} key={s.slug}>
+                  {s.name}
+                </option>
+              ))}
+              <option value="other">Other</option>
+            </select>
+          )}
+        </Field>
+        <Field
+          name="message"
+          label="What are you working on? *"
+          hint="Describe the current workflow, where it gets difficult, and what a better result would look like. A few sentences are enough."
+          error={errors.message}
+          full
+        >
+          {(control) => (
+            <textarea {...control} required minLength={10} maxLength={4000} />
+          )}
+        </Field>
       </div>
       <p className="form-note">
         Your details stay in this form until you open your email app and send
         the message. Please avoid including sensitive information.
       </p>
       <button type="submit" className="button button-dark">
-        Prepare enquiry <ArrowUpRight size={17} />
+        Preview my enquiry <ArrowUpRight size={17} />
       </button>
       {draft && (
         <div className="form-status">
@@ -206,10 +254,20 @@ export function EnquiryForm() {
               <Copy size={16} /> Copy enquiry
             </button>
           </div>
-          <label className="field">
-            Your prepared enquiry
-            <textarea ref={fallback} readOnly value={draft.text} rows={10} />
-          </label>
+          <div className="field">
+            <label htmlFor="enquiry-draft">Review your email draft</label>
+            <span className="field-hint" id="enquiry-draft-hint">
+              Open it in your email app to send, or copy the text.
+            </span>
+            <textarea
+              id="enquiry-draft"
+              aria-describedby="enquiry-draft-hint"
+              ref={fallback}
+              readOnly
+              value={draft.text}
+              rows={10}
+            />
+          </div>
           <p role="status" aria-live="polite">
             {copyStatus}
           </p>

@@ -1,0 +1,301 @@
+/* The redrawn handoff (project-handoff.tsx). Three stations on one route;
+   --reached (0–2) fills the route up to the station in focus. */
+.figure {
+  margin: 0;
+  padding: clamp(18px, 2.6vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      70% 80% at 100% 0%,
+      color-mix(in srgb, var(--teal) 9%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 20px;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+.chip {
+  padding: 4px 11px;
+  border: 1px dashed color-mix(in srgb, var(--teal) 65%, transparent);
+  border-radius: 99px;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* The route runs from the middle of the first station to the middle of the
+   last, just above the three of them. */
+.route::before,
+.route::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: calc((100% - 2 * clamp(14px, 2vw, 28px)) / 6);
+  height: 2px;
+  border-radius: 2px;
+}
+.route::before {
+  right: calc((100% - 2 * clamp(14px, 2vw, 28px)) / 6);
+  background: var(--line);
+}
+.route::after {
+  width: calc(
+    (100% - (100% - 2 * clamp(14px, 2vw, 28px)) / 3) * var(--reached) / 2
+  );
+  background: var(--teal);
+  transition: width 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 1.6vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  transition:
+    border-color 0.45s,
+    box-shadow 0.45s,
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* The station's node on the route. */
+.station::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: calc(50% - 6px);
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  transition:
+    border-color 0.45s,
+    background-color 0.45s,
+    box-shadow 0.45s;
+}
+.station[data-state='done'] {
+  border-color: color-mix(in srgb, var(--teal) 45%, var(--line));
+}
+.station[data-state='now'] {
+  translate: 0 -4px;
+  border-color: var(--teal);
+  box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--teal) 70%, transparent);
+}
+.station[data-state='done']::before {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+.station[data-state='now']::before {
+  border-color: var(--teal);
+  background: var(--teal);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--teal) 22%, transparent);
+}
+/* The node stays on the route while the station lifts. */
+.station[data-state='now']::before {
+  top: -21px;
+}
+.where {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.station h3 {
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.station p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.art {
+  display: grid;
+  align-items: center;
+  min-height: 150px;
+  margin: 12px 0;
+}
+.drum {
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.floor {
+  opacity: 0.25;
+}
+.cable,
+.winding {
+  stroke: var(--teal);
+}
+.cable {
+  stroke-width: 3;
+}
+
+/* The redrawn interface detail: field names only, no client values. */
+.record {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 12.5px;
+}
+.recordHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+}
+.recordHead svg {
+  color: var(--teal);
+}
+.record dl {
+  margin: 0;
+  padding: 3px 12px 6px;
+}
+.record dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+.record dl div + div {
+  border-top: 1px dashed var(--line);
+}
+.record dt {
+  color: var(--muted);
+}
+.record dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  transition: color 0.45s;
+}
+.station[data-state='next'] .record dd {
+  color: color-mix(in srgb, var(--muted) 85%, transparent);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+.steps button span {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 650;
+}
+.steps button:hover {
+  border-color: var(--teal);
+}
+.steps button[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 13%, transparent);
+  font-weight: 600;
+}
+.steps button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* Narrow screens: the route turns vertical, down the left edge. */
+@media (max-width: 860px) {
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+    padding-left: 26px;
+  }
+  /* Each station joins its node to the next one, so the line ends exactly
+     on the last node whatever the stations' heights are. */
+  .route::before,
+  .route::after {
+    content: none;
+  }
+  .station:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 35px;
+    left: -22px;
+    width: 2px;
+    height: calc(100% + 4px);
+    background: var(--line);
+    transition: background-color 0.45s;
+  }
+  .station[data-state='done']:not(:last-child)::after {
+    background: var(--teal);
+  }
+  .station[data-state='now'] + .station::before {
+    background: var(--surface);
+  }
+  .station::before,
+  .station[data-state='now']::before {
+    top: 24px;
+    left: -27px;
+  }
+  .station[data-state='now'] {
+    translate: none;
+  }
+  .art {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route::after,
+  .station,
+  .station::before,
+  .station::after {
+    transition: none;
+  }
+}

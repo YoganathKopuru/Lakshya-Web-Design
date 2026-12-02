@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, Code2, Layers3, Mail } from 'lucide-react';
+import { SilkLines } from './silk-lines';
 import styles from './closing-contact.module.css';
 
 const startingPoints = [
@@ -14,10 +15,13 @@ const startingPoints = [
 export function ClosingContact() {
   return (
     <section
-      className={`wrap ${styles.band}`}
+      className={`wrap halftone ${styles.band}`}
       id="start-a-conversation"
       data-reveal
     >
+      <div className={styles.silk} aria-hidden="true">
+        <SilkLines sides={['right']} />
+      </div>
       <div className={styles.ambient} aria-hidden="true">
         <svg viewBox="0 0 900 420" fill="none">
           <path d="M150 410C230 410 270 80 580 80S820 250 950-20" />
@@ -31,13 +35,13 @@ export function ClosingContact() {
         <div className={styles.copy} data-reveal-part>
           <span className={styles.eyebrow}>YOUR NEXT CHAPTER</span>
           <h2>
-            Have a challenge?
+            Where is work
             <br />
-            Let’s build what’s next.
+            getting stuck?
           </h2>
           <p>
-            An idea to explore. A system to improve.
-            <br />A conversation is a good place to start.
+            Tell us what happens today and what you’d like your team to do
+            differently.
           </p>
         </div>
         <div className={styles.action} data-reveal-part>

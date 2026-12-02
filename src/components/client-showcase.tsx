@@ -20,7 +20,10 @@ export function ClientShowcase() {
         <div className={styles.heading} data-reveal>
           <span className={styles.kicker}>Working together</span>
           <h2 id="client-heading">Connections that move ideas forward.</h2>
-          <p>Organizations featured on the original Lakshya client showcase.</p>
+          <p>
+            A device, an application, and an operations team see different parts
+            of the same problem. Our work connects those views.
+          </p>
         </div>
         <div
           className={styles.viewport}
@@ -52,6 +55,9 @@ export function ClientShowcase() {
           </div>
         </div>
         <div className={styles.followup}>
+          <p className={styles.source}>
+            Organizations featured on the original Lakshya client showcase.
+          </p>
           <Link href="/services/quality-managed-services/">
             Explore our quality framework ↗
           </Link>
