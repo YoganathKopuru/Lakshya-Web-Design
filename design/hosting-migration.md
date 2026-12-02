@@ -1,7 +1,24 @@
 # Hosting migration: ChatGPT Sites → Vercel
 
-Status: the repository is ready; the Vercel project still has to be created by
-someone with access to the GitHub repository and the domain's DNS.
+Status: the repository is ready. Deployments so far have been manual uploads
+rather than builds from GitHub:
+
+- **23 Nov 2026:** commit `ea5e690` was deployed to production as
+  <https://lakshya-web-design.vercel.app> by uploading the static `out/` export
+  through the Vercel REST API (with `trailingSlash` and the repository's
+  headers), the same way earlier deploys were made from the Vercel CLI. That
+  project had Vercel Authentication on for all deployments, production
+  included, so visitors needed a login on the Vercel team.
+- **2 Dec 2026:** that address returns `DEPLOYMENT_NOT_FOUND`, so the
+  deployment or project has since been removed or moved in Vercel.
+
+Before the next deploy, decide where the project lives, then:
+
+- **Connect it to GitHub** (_Settings → Git_, steps 1–3 below), so merges to
+  `main` deploy and pull requests get previews without manual uploads.
+- **Set Deployment Protection deliberately** (_Settings → Deployment
+  Protection_): keep Vercel Authentication on previews, and turn it off for
+  production once the site should be public.
 
 ## Why Vercel
 
