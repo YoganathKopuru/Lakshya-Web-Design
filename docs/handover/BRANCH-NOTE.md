@@ -1,0 +1,3 @@
+# Note for this branch
+
+This is `design/signature-motion`, the **earlier** design version (port 3012). The handover documents were written against `design/instruments-film` (port 3014), which is the latest. On this branch the homepage film is the earlier one, the Work page has no manufacturing handoff story, service pages share the earlier questions and destinations, and `design/match-cut-film/` does not exist (the film tools and checks here are copied for reference only; the film kit and sources are on the instruments branch). Where a document says "instruments", it applies to the other branch.

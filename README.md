@@ -2,6 +2,10 @@
 
 Responsive company website built with Next.js 15, React 19 and TypeScript. The project is a static export, deployed on Vercel (migrating from ChatGPT Sites; see `design/hosting-migration.md`).
 
+## Handover (start here)
+
+Full handover set in [`docs/handover/`](docs/handover/README.md): the two design versions and how to run them side by side, a page walkthrough, design and motion, architecture, the Instruments film pipeline, content and claims, testing/release/rollback, and a KT guide. Branches: `design/instruments-film` (latest) and `design/signature-motion` (earlier). `main` is production; do not merge to it without owner approval.
+
 ## Start on another laptop
 
 Install **Node.js 24.22.1 (see `.nvmrc`)** and **pnpm 11.25.0**, then clone and run:
