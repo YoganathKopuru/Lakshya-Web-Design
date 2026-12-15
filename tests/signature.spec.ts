@@ -35,6 +35,27 @@ test('Midnight is the default and a chosen theme persists', async ({
   ).toBeFocused();
 });
 
+test('Corporate opens the company profile and carries through to project stories', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Corporate theme' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+    'Technology & Digital Transformation',
+  );
+  await page.getByRole('link', { name: 'Explore company profile' }).click();
+  const index = page.getByRole('navigation', { name: 'Company profile' });
+  await expect(index).toBeInViewport();
+  await index.getByRole('link', { name: 'Case studies & clients' }).click();
+  await expect(page.locator('#case-studies')).toBeInViewport();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'corporate');
+  const stories = page.locator('#case-studies details');
+  await expect(stories).toHaveCount(4);
+  await stories.last().locator('summary').click();
+  await expect(stories.last().getByText('BUSINESS OUTCOMES')).toBeVisible();
+});
+
 test('back to top returns to the start and hands focus to the logo', async ({
   page,
 }) => {

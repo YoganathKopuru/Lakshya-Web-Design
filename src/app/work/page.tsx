@@ -1,3 +1,4 @@
+import { ProjectStories } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -43,9 +44,11 @@ export default function Work() {
         </h1>
         <p>
           A look at the areas where Lakshya has delivered technology solutions.
-          Full project stories will follow as approved details become available.
+          Explore four projects spanning government services, field surveys and
+          AI engineering.
         </p>
       </section>
+      <ProjectStories />
       <section className="section wrap work-list">
         {projectAreas.map((p) => (
           <article className="work-row" id={p.type} key={p.type} data-reveal>

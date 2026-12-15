@@ -32,22 +32,47 @@ export function HomeHero() {
           <HyderabadTime className={styles.time} />
         </p>
         <h1 id="home-heading">
-          <Curtain delay={0.05}>
-            <span className={styles.line}>Software, AI &amp;</span>{' '}
-            <span className={styles.line}>
-              <em>engineering.</em>
-            </span>
-          </Curtain>
+          <span className={styles.corporate}>
+            <Curtain delay={0.05}>
+              <span className={styles.line}>Technology &amp; Digital</span>{' '}
+              <span className={styles.line}>
+                <em>Transformation</em>
+              </span>
+            </Curtain>
+          </span>
+          <span className={styles.standard}>
+            <Curtain delay={0.05}>
+              <span className={styles.line}>Software, AI &amp;</span>{' '}
+              <span className={styles.line}>
+                <em>engineering.</em>
+              </span>
+            </Curtain>
+          </span>
         </h1>
         <p className={styles.description}>
-          For businesses modernizing operations, building connected products or
-          expanding their technical teams.
+          <span className={styles.standard}>
+            For businesses modernizing operations, building connected products
+            or expanding their technical teams.
+          </span>
+          <span className={styles.corporate}>
+            Powering Data, AI, Digital Engineering &amp; Technology Talent for
+            Next-Generation Healthcare
+          </span>
         </p>
         <div className={styles.actions}>
           <Link className={styles.primary} href="/contact/">
             Discuss your project <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link className={styles.secondary} href="/services/">
+          <Link
+            className={`${styles.secondary} ${styles.corporate}`}
+            href="#profile"
+          >
+            Explore company profile
+          </Link>
+          <Link
+            className={`${styles.secondary} ${styles.standard}`}
+            href="/services/"
+          >
             Explore expertise
           </Link>
         </div>

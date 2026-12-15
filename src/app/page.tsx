@@ -1,3 +1,4 @@
+import { ProfileIndex } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import { HomeHero } from '@/components/home-hero';
 import { HeroFilm } from '@/components/hero-film';
@@ -15,6 +16,7 @@ export default function Home() {
     <main id="main">
       <HomeHero />
       <HeroFilm />
+      <ProfileIndex />
       <Manifesto />
       <section className="section wrap" id="expertise">
         <div className="section-head" data-reveal>

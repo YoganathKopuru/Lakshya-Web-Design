@@ -1,3 +1,4 @@
+import { Workforce } from '@/components/company-profile';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/site-metadata';
@@ -85,6 +86,7 @@ export default function WhyLakshya() {
           ))}
         </ul>
       </section>
+      <Workforce />
       <PeopleStory variant="why" />
       <ContactBand />
     </main>

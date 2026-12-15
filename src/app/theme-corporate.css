@@ -1,0 +1,97 @@
+/* Company presentation palette. Use a deeper teal for small type on paper. */
+:root[data-theme='corporate'] {
+  --ink: #172339;
+  --night: #063e97;
+  --navy: #063e97;
+  --blue: #0b57c9;
+  --accent: #00a99d;
+  --teal: #007368;
+  --paper: #f3f7fe;
+  --surface: #fff;
+  --mint: #e0f7f4;
+  --line: #d6e2f4;
+  --muted: #485d79;
+  --brand-gradient: linear-gradient(
+    110deg,
+    var(--night),
+    var(--blue) 67%,
+    #007c87
+  );
+  --film-bg: var(--night);
+}
+.theme-swatch[data-swatch='corporate'] > span {
+  background: linear-gradient(140deg, #0b57c9 50%, #00a99d 51%);
+  box-shadow: inset 0 0 0 1px #fff9;
+}
+:root[data-theme='corporate'] .theme-switch-thumb {
+  transform: translateX(calc(2 * (var(--swatch) + var(--swatch-gap))));
+  border-color: white;
+}
+:root[data-theme='corporate'] .site-header {
+  background: var(--blue);
+  border-color: #ffffff2e;
+}
+:root[data-theme='corporate'] .nav > a:not(.button),
+:root[data-theme='corporate'] .nav-button {
+  color: white;
+}
+:root[data-theme='corporate'] .nav .active,
+:root[data-theme='corporate'] .nav > a:not(.button):hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+:root[data-theme='corporate'] .header-cta {
+  background: white;
+  color: var(--night);
+}
+:root[data-theme='corporate'] .story-hero,
+:root[data-theme='corporate'] #start-a-conversation {
+  background:
+    radial-gradient(circle at 92% 12%, #00a99d55, transparent 38%),
+    linear-gradient(118deg, var(--night), var(--blue) 75%);
+}
+:root[data-theme='corporate'] .story-hero :is(.eyebrow, p),
+:root[data-theme='corporate'] .story-hero .muted {
+  color: var(--mint);
+}
+:root[data-theme='corporate'] .page-hero:not(.story-hero) h1,
+:root[data-theme='corporate'] .section-head h2 {
+  color: var(--night);
+}
+:root[data-theme='corporate'] .page-hero:not(.story-hero) .muted,
+:root[data-theme='corporate'] .section-head .muted {
+  color: var(--blue);
+}
+:root[data-theme='corporate'] #ai-in-motion {
+  background: linear-gradient(180deg, var(--blue), var(--night));
+}
+:root[data-theme='corporate'] .site-footer {
+  background: var(--night);
+}
+:root[data-theme='corporate'] [data-console] {
+  background: linear-gradient(135deg, #063e97, #092c66 80%);
+}
+:root[data-theme='corporate'] .page-scroll-progress {
+  background: linear-gradient(90deg, var(--accent), var(--mint));
+}
+@media (min-width: 881px) and (max-width: 1020px) {
+  .nav {
+    gap: clamp(10px, 1.5vw, 16px);
+  }
+  .header-inner .brand img {
+    width: 128px;
+  }
+  .theme-switch {
+    margin-left: 12px;
+  }
+}
+@media (max-width: 375px) {
+  .header-inner .brand img {
+    width: min(34vw, 120px);
+  }
+  .theme-switch {
+    --swatch: 25px;
+    --swatch-gap: 2px;
+    margin-right: 4px;
+  }
+}

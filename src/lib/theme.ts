@@ -18,11 +18,20 @@ export const themes = [
     hint: 'Light paper with navy accents',
     chrome: '#07063a',
   },
+  {
+    id: 'corporate',
+    name: 'Corporate',
+    hint: 'Lakshya blue with teal and ice blue',
+    chrome: '#0b57c9',
+  },
 ] as const;
 
 export type ThemeId = (typeof themes)[number]['id'];
 
-export const defaultTheme: ThemeId = 'midnight';
+export const defaultTheme: ThemeId =
+  process.env.NEXT_PUBLIC_SIGNATURE_THEME === 'corporate'
+    ? 'corporate'
+    : 'midnight';
 export const themeStorageKey = 'lakshya-theme';
 
 export function isThemeId(value: unknown): value is ThemeId {

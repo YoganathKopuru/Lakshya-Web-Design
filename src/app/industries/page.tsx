@@ -1,3 +1,4 @@
+import { IndustryProfile } from '@/components/company-profile';
 import { IndustryVideo } from '@/components/industry-video';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
@@ -87,6 +88,7 @@ export default function Industries() {
           </article>
         ))}
       </section>
+      <IndustryProfile />
       <ContactBand />
     </main>
   );

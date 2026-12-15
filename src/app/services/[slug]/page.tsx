@@ -1,3 +1,4 @@
+import { EngineeringTalent } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -82,6 +83,7 @@ export default async function Service({
           ))}
         </div>
       </section>
+      {s.slug === 'ai-data' && <EngineeringTalent />}
       {s.slug === 'quality-managed-services' && <QualityStandards />}
       <section className="section wrap" style={{ paddingTop: 0 }}>
         <span className="eyebrow">CONNECTED EXPERTISE</span>

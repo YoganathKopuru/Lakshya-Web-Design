@@ -1,3 +1,4 @@
+import { CapabilityPortfolio } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import { ServiceGrid } from '@/components/service-grid';
@@ -29,6 +30,7 @@ export default function Services() {
         </h2>
         <ServiceGrid />
       </section>
+      <CapabilityPortfolio />
       <ContactBand />
     </main>
   );

@@ -1,3 +1,4 @@
+import { GlobalOffices } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import { ArrowUpRight } from 'lucide-react';
 import { office } from '@/data/content';
@@ -29,6 +30,9 @@ export default function Contact() {
           <div className="contact-details" data-reveal>
             <span className="eyebrow">TALK TO OUR TEAM</span>
             <h2>What’s your next move?</h2>
+            <a className="text-link" href="#offices">
+              Global offices & partnerships <ArrowUpRight size={16} />
+            </a>
             <div data-reveal-part>
               <h3>Business enquiries</h3>
               <p>Tell us about your technology or delivery needs.</p>
@@ -74,6 +78,7 @@ export default function Contact() {
           </div>
         </section>
       </section>
+      <GlobalOffices />
     </main>
   );
 }

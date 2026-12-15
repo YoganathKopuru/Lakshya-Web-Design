@@ -28,11 +28,10 @@ function applyTheme(next: ThemeId) {
 }
 
 /**
- * Two swatches in a pill: Midnight (the signature blend) and Clean (the
- * original light theme). The new theme washes in as a circle that grows from
+ * The new theme washes in as a circle that grows from
  * the swatch that was pressed, using the View Transitions API where it
  * exists; elsewhere, and for reduced motion, the change is instant.
- * Keyboard: a radio group, so the arrow keys move between the two.
+ * Arrow keys cycle through the radio group.
  */
 export function ThemeSwitcher() {
   const [theme, setTheme] = useState<ThemeId>(defaultTheme);

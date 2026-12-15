@@ -36,7 +36,7 @@ test('AI placards connect enterprise knowledge to a reviewed support response', 
 
 test('hero draws its halftone screen behind the headline', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
     'Software, AI & engineering.',
   );
   const canvas = page.locator('[data-hero-media] canvas');

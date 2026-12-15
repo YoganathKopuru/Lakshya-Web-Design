@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './theme-midnight.css';
 import './signature.css';
+import './theme-corporate.css';
 import { siteUrl, allowIndexing } from '@/lib/site-metadata';
 import { defaultTheme, themeInitScript, themes } from '@/lib/theme';
 import { Header, Footer } from '@/components/chrome';

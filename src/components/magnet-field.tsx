@@ -29,6 +29,14 @@ const palettes: Record<ThemeId, Palette> = {
     peakAlpha: 0.95,
     glow: 'rgba(70, 211, 179, 0.075)',
   },
+  corporate: {
+    rest: '#063e97',
+    restAlpha: 0.15,
+    from: [11, 87, 201],
+    to: [0, 169, 157],
+    peakAlpha: 0.9,
+    glow: 'rgba(0, 169, 157, 0.08)',
+  },
   clean: {
     rest: '#0f0c59',
     restAlpha: 0.13,

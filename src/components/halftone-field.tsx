@@ -11,6 +11,11 @@ const SPECTRA: Record<ThemeId, [string, string, string]> = {
     'rgba(150, 178, 255, 0.62)',
     'rgba(70, 211, 179, 0.8)',
   ],
+  corporate: [
+    'rgba(243, 247, 254, 0.65)',
+    'rgba(224, 247, 244, 0.7)',
+    'rgba(0, 169, 157, 0.85)',
+  ],
   clean: [
     'rgba(186, 194, 255, 0.76)',
     'rgba(226, 234, 255, 0.64)',

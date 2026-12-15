@@ -1,3 +1,4 @@
+import { CompanyOverview } from '@/components/company-profile';
 import { PeopleStory } from '@/components/people-story';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
@@ -28,6 +29,7 @@ export default function Company() {
           working solutions.
         </p>
       </section>
+      <CompanyOverview />
       <section className="section wrap">
         <div className="detail-layout" data-reveal>
           <div>

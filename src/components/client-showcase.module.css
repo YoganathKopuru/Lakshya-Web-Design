@@ -6,6 +6,9 @@
   color: #f5fbf8;
   overflow: hidden;
 }
+:global([data-theme='corporate']) .section {
+  background: linear-gradient(135deg, var(--night), var(--blue));
+}
 .heading {
   max-width: 900px;
   margin: 0 auto clamp(30px, 5vw, 62px);
