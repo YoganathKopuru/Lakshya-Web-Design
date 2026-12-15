@@ -1,5 +1,6 @@
 export const caseStudies = [
   {
+    id: 'e-governance',
     title: 'e-Governance Project Development & Delivery',
     sections: [
       {
@@ -53,6 +54,7 @@ export const caseStudies = [
     ],
   },
   {
+    id: 'forest-survey',
     title: 'Digitization of Forest Department Field Survey',
     sections: [
       {
@@ -106,6 +108,7 @@ export const caseStudies = [
     ],
   },
   {
+    id: 'e-office-analytics',
     title: 'Analytics for e-Office Software Implementation',
     sections: [
       {
@@ -159,6 +162,7 @@ export const caseStudies = [
     ],
   },
   {
+    id: 'reliance-ai-data',
     title: 'AI/ML & Data Engineering Support for Reliance',
     sections: [
       {

@@ -342,3 +342,16 @@
 :global([data-theme='midnight']) .section a:focus-visible {
   outline-color: var(--teal);
 }
+
+/* ── Corporate theme ──────────────────────────────────────────────────── */
+:global([data-theme='corporate']) .rating {
+  border-color: var(--line);
+  background: white;
+}
+:global([data-theme='corporate']) .rating:hover {
+  border-color: var(--blue);
+  background: #f8fbff;
+}
+:global([data-theme='corporate']) .ratingTop {
+  color: var(--teal);
+}

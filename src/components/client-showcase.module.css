@@ -62,8 +62,12 @@
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 12px;
 }
 .followup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
   border-top: 1px solid #b9e8d747;
   margin-top: clamp(28px, 5vw, 56px);
   padding-top: 13px;

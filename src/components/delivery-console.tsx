@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { countries, figures } from '@/data/company';
+import { services } from '@/data/content';
 import { journeyStages } from '@/data/journey';
 import styles from './delivery-console.module.css';
 
@@ -148,26 +150,25 @@ export function DeliveryConsole() {
 
       <div className={styles.grid}>
         <div className={styles.figure}>
-          <span className={styles.label}>Projects worldwide</span>
+          <span className={styles.label}>Professionals</span>
           <strong className={styles.big}>
-            350<sup>+</sup>
+            {parseInt(figures.professionals)}
+            <sup>+</sup>
           </strong>
           <span className={styles.chip}>Since 2015 · Hyderabad</span>
           <dl className={styles.mini}>
             <div>
-              <dt>Client satisfaction</dt>
-              <dd>99%</dd>
-              <span className={styles.meter} aria-hidden="true">
-                <i />
-              </span>
+              <dt>Countries</dt>
+              <dd>{figures.countries}</dd>
+              <dd className={styles.where}>{countries}</dd>
             </div>
             <div>
-              <dt>Years of experience</dt>
-              <dd>10+</dd>
+              <dt>ISO certifications</dt>
+              <dd>{figures.certifications}</dd>
             </div>
             <div>
               <dt>Connected practices</dt>
-              <dd>8</dd>
+              <dd>{services.length}</dd>
             </div>
           </dl>
         </div>

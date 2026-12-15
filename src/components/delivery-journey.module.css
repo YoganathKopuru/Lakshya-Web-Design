@@ -490,3 +490,7 @@
 :global([data-theme='midnight']) .snapshot {
   border: 1px solid var(--line);
 }
+
+:global([data-theme='corporate']) .metrics [data-metric-label] {
+  color: white;
+}

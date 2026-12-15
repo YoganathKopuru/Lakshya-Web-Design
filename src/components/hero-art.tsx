@@ -213,7 +213,13 @@ function Route() {
         ] as const
       ).map(([cx, cy], index) => (
         <g key={cx} className="signal-art-stop" style={i(index)}>
-          <circle cx={cx} cy={cy} r={11} fill="#05060f" stroke="#ffffff38" />
+          <circle
+            cx={cx}
+            cy={cy}
+            r={11}
+            fill="var(--art-node)"
+            stroke="#ffffff38"
+          />
           <circle cx={cx} cy={cy} r={4} fill={SPECTRUM[index * 2 + 1]} />
         </g>
       ))}
@@ -356,7 +362,13 @@ function Skyline() {
       />
       {JUNCTIONS.map((cx, index) => (
         <g key={cx} className="signal-art-stop" style={i(index)}>
-          <circle cx={cx} cy={GROUND} r={9} fill="#05060f" stroke="#ffffff38" />
+          <circle
+            cx={cx}
+            cy={GROUND}
+            r={9}
+            fill="var(--art-node)"
+            stroke="#ffffff38"
+          />
           <circle cx={cx} cy={GROUND} r={3.4} fill={SPECTRUM[index * 2 + 1]} />
         </g>
       ))}

@@ -51,7 +51,10 @@ export function ClosingContact() {
               <ArrowUpRight size={25} />
             </span>
           </Link>
-          <a href="mailto:contact@lakshya-soft.com" className={styles.email}>
+          <a
+            href="mailto:contact@lakshya-soft.com"
+            className={`${styles.email} closing-email`}
+          >
             <Mail size={13} />
             contact@lakshya-soft.com
           </a>

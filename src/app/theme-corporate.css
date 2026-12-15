@@ -71,6 +71,69 @@
 :root[data-theme='corporate'] [data-console] {
   background: linear-gradient(135deg, #063e97, #092c66 80%);
 }
+:root[data-theme='corporate'] .footer-mega span {
+  background: linear-gradient(180deg, #d9e8ff 0%, #6fa4f5 55%, #0b57c900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+:root[data-theme='corporate'] .footer-grid h2,
+:root[data-theme='corporate'] .footer-bottom {
+  color: #b9d0f5;
+}
+:root[data-theme='corporate'] .back-to-top-icon {
+  background: white;
+  color: var(--night);
+}
+:root[data-theme='corporate'] .map-panel {
+  border-color: var(--line);
+  background: var(--surface);
+}
+:root[data-theme='corporate'] .map-loader {
+  background:
+    radial-gradient(circle at 50% 50%, #00a99d55, transparent 55%),
+    linear-gradient(120deg, var(--night), var(--blue) 55%, #007c87);
+}
+:root[data-theme='corporate'] .field :is(input, select, textarea) {
+  border-color: #b4c8e6;
+  background: #f8fbff;
+}
+:root[data-theme='corporate'] .form-note {
+  color: var(--muted);
+}
+:root[data-theme='corporate'] .empty-jobs,
+:root[data-theme='corporate'] .why-cards article,
+:root[data-theme='corporate'] .standards-grid article {
+  border-color: var(--line);
+  background: white;
+}
+:root[data-theme='corporate'] .service-card:is(:first-child, :hover) {
+  background: white;
+}
+:root[data-theme='corporate'] .muted {
+  color: var(--blue);
+}
+:root[data-theme='corporate'] .industry-card {
+  background: linear-gradient(125deg, #e6effd, #fff);
+}
+:root[data-theme='corporate'] .project-visual {
+  background: #e3edfc;
+}
+:root[data-theme='corporate'] .project-visual.healthcare {
+  background: #dff5f2;
+}
+:root[data-theme='corporate'] .factory-art > div {
+  background: linear-gradient(
+    90deg,
+    #0b57c9,
+    #5b93e8 50%,
+    #cfe0fa 51%,
+    #9cbef2
+  );
+  box-shadow: 10px 10px 0 #9cbef260;
+}
+:root[data-theme='corporate'] .health-art svg {
+  color: var(--teal);
+}
 :root[data-theme='corporate'] .page-scroll-progress {
   background: linear-gradient(90deg, var(--accent), var(--mint));
 }

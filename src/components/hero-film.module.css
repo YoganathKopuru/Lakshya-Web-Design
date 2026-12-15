@@ -66,13 +66,17 @@
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    #05060f8c 0%,
-    #05060f1f 36%,
-    #05060f33 62%,
-    #05060fd9 100%
-  );
+  /* The soft band behind the line keeps it readable over bright faces and
+     shirts; the film stays clear above and below. */
+  background:
+    radial-gradient(ellipse 75% 30% at 50% 50%, #05060fa6 35%, transparent),
+    linear-gradient(
+      180deg,
+      #05060f8c 0%,
+      #05060f1f 36%,
+      #05060f33 62%,
+      #05060fd9 100%
+    );
   opacity: calc(0.3 + var(--grow) * 0.7);
 }
 .credit {

@@ -324,3 +324,21 @@
   border-color: #ffffff1f;
   box-shadow: 0 40px 90px -40px #000000;
 }
+
+/* ── Corporate theme ──────────────────────────────────────────────────── */
+:global([data-theme='corporate']) .primary,
+:global([data-theme='corporate']) .primary:hover {
+  border-color: white;
+  background: white;
+  color: var(--night);
+}
+:global([data-theme='corporate']) .arrow {
+  background: var(--teal);
+  color: white;
+}
+:global([data-theme='corporate']) :is(.eyebrow, .copy p, .paths > span) {
+  color: #d6e6ff;
+}
+:global([data-theme='corporate']) .email {
+  color: white;
+}

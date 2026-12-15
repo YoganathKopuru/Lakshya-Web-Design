@@ -36,6 +36,9 @@ test('hero zooms with scroll and editorial cards reveal in view', async ({
 test('metrics count up once and reduced motion shows final values', async ({
   page,
 }) => {
+  // The counter advances a fixed step per frame when frames are slow, so a
+  // loaded machine needs longer to reach the same final value.
+  test.slow();
   await page.goto('/');
   const metric = page.locator('[data-metric="350+"]');
   const display = metric.locator('[data-metric-display]');
@@ -52,7 +55,7 @@ test('metrics count up once and reduced motion shows final values', async ({
   });
   await metric.scrollIntoViewIfNeeded();
   await expect(metric).toHaveAttribute('data-revealed', '');
-  await expect(display).toHaveText('350+', { timeout: 10000 });
+  await expect(display).toHaveText('350+', { timeout: 40000 });
   const seen = await page.evaluate(() => [
     ...(window as unknown as { __seen: Set<string> }).__seen,
   ]);

@@ -1,51 +1,50 @@
 import Link from 'next/link';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Banknote,
+  ChartLine,
+  ClipboardCheck,
+  Cog,
+  Cpu,
+  Fuel,
+  Handshake,
+  HeartPulse,
+  Landmark,
+  MapPin,
+  Plus,
+  UserRoundCheck,
+  Workflow,
+} from 'lucide-react';
+import {
+  capabilities,
+  certifications,
+  coreStrengths,
+  countries,
+  emails,
+  figures,
+  inline,
+  offices,
+  overview,
+  positioning,
+  topClients,
+} from '@/data/company';
 import { strengths } from '@/data/strengths';
 import { caseStudies } from '@/data/case-studies';
+import { OpenFromHash } from './open-from-hash';
 import styles from './company-profile.module.css';
-
-const overview =
-  'Lakshya is a global technology, consulting and workforce solutions partner enabling organizations to build scalable digital, data and AI capabilities.';
-
-const offices = [
-  [
-    'India (HQ)',
-    'Hyderabad, India',
-    '3rd Floor, Plot No.14, Rohini Layout Road, Madhapur, Hyderabad, Telangana 500081',
-  ],
-  [
-    'UAE',
-    'Dubai Silicon Oasis, UAE',
-    'Dubai Silicon Oasis, DDP, Building A1, Dubai',
-  ],
-  [
-    'UK',
-    'Uxbridge, England, UK',
-    'Office 317 Boundary House, Cricket Field Road, Uxbridge, England, UB8 1QG',
-  ],
-  [
-    'USA',
-    'Livonia, Michigan, USA',
-    '39111 Six Mile Rd, Ste 165, Livonia, MI 48152',
-  ],
-  [
-    'Singapore',
-    'Vision Exchange, Singapore',
-    '2 Venture Drive, #19-21, Vision Exchange, Singapore 608526',
-  ],
-];
 
 function Stats() {
   return (
     <dl className={styles.stats}>
       {[
-        ['5', 'Countries'],
-        ['350+', 'Professionals'],
-        ['4', 'ISO certifications'],
-      ].map(([value, label]) => (
+        [figures.countries, 'Countries', countries],
+        [figures.professionals, 'Professionals'],
+        [figures.certifications, 'ISO certifications'],
+      ].map(([value, label, note]) => (
         <div key={label}>
           <dt>{label}</dt>
           <dd>{value}</dd>
+          {note && <dd className={styles.statNote}>{note}</dd>}
         </div>
       ))}
     </dl>
@@ -93,6 +92,7 @@ function Marks({ title, items }: { title: string; items: string[][] }) {
             <img
               loading="lazy"
               src={`/images/profile/${file}.webp`}
+              decoding="async"
               alt={label}
               width={176}
               height={80}
@@ -107,53 +107,55 @@ function Marks({ title, items }: { title: string; items: string[][] }) {
 export function CompanyOverview() {
   return (
     <section className={`wrap ${styles.section}`} id="overview">
-      <span className="eyebrow">GLOBAL LOCATIONS</span>
+      <span className="eyebrow">COMPANY PROFILE</span>
       <h2>Company overview</h2>
       <div className={styles.split}>
         <div>
           <p className={styles.intro}>{overview}</p>
           <Stats />
         </div>
-        <div className={styles.locationList}>
-          {offices.map(([country, location]) => (
-            <Link key={country} href="/contact/#offices">
-              {location}
-              {country === 'India (HQ)' ? ' (HQ)' : ''}{' '}
-              <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          ))}
+        <div className={styles.locations}>
+          <h3>Global locations</h3>
+          <ul>
+            {offices.map(({ country, place }) => (
+              <li key={country}>
+                <Link href="/contact/#offices">
+                  <MapPin size={17} aria-hidden />
+                  {place}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <h3>Our core technology strengths</h3>
-      <p className={styles.intro}>
-        AI &amp; ML · Data Engineering · Analytics · Digital Engineering · Cloud
-        · Automation · Cybersecurity · Technology Workforce
-      </p>
-      <Marks
-        title="Partners"
-        items={[
-          ['london', 'London & Partners'],
-          ['microsoft-cloud', 'Microsoft Cloud Solution Provider'],
-          ['techuk', 'techUK'],
-        ]}
-      />
-      <Marks
-        title="Memberships"
-        items={[
-          ['nasscom', 'NASSCOM member'],
-          ['chamber', 'London Chamber of Commerce and Industry'],
-          ['duns', 'Dun & Bradstreet D-U-N-S Registered'],
-        ]}
-      />
-      <Marks
-        title="Certifications"
-        items={[
-          ['27001', 'ISO 27001:2022'],
-          ['9001', 'ISO 9001:2015'],
-          ['45001', 'ISO 45001:2018'],
-          ['tc260', 'ISO/TC-260'],
-        ]}
-      />
+      <div className={styles.strengths}>
+        <h3>Our core technology strengths</h3>
+        <ul>
+          {coreStrengths.map((strength) => (
+            <li key={strength}>{strength}</li>
+          ))}
+        </ul>
+      </div>
+      <div className={styles.subsection} id="certifications">
+        <h2>Partners, memberships &amp; certifications</h2>
+        <Marks
+          title="Partners"
+          items={[
+            ['london', 'London & Partners'],
+            ['microsoft-cloud', 'Microsoft Cloud Solution Provider'],
+            ['techuk', 'techUK'],
+          ]}
+        />
+        <Marks
+          title="Memberships"
+          items={[
+            ['nasscom', 'NASSCOM member'],
+            ['chamber', 'London Chamber of Commerce and Industry'],
+            ['duns', 'Dun & Bradstreet D-U-N-S Registered'],
+          ]}
+        />
+        <Marks title="Certifications" items={certifications} />
+      </div>
     </section>
   );
 }
@@ -204,7 +206,7 @@ export function CapabilityPortfolio() {
       <span className="eyebrow">DELIVERY FOCUS</span>
       <h2>Technology &amp; workforce capability portfolio</h2>
       <p className={styles.intro}>
-        Weighted toward AI/ML, data engineering and digital delivery. Talent is
+        Weighted toward AI/ML, data engineering and digital delivery — talent is
         one part of a broader technology partnership.
       </p>
       <div className={styles.portfolio}>
@@ -213,7 +215,10 @@ export function CapabilityPortfolio() {
           className={styles.ring}
           style={{ backgroundImage: `conic-gradient(${segments.join(',')})` }}
         >
-          <span>Capability mix</span>
+          <span>
+            Capability mix
+            <small>by delivery focus</small>
+          </span>
         </div>
         <dl>
           {portfolio.map(([value, title, text, color]) => (
@@ -248,52 +253,66 @@ function Disciplines({ items }: { items: string[][] }) {
   );
 }
 
+const sectors = [
+  {
+    name: 'Semiconductor',
+    icon: Cpu,
+    text: 'Chip design, embedded systems, VLSI & fabrication talent',
+  },
+  {
+    name: 'Healthcare',
+    icon: HeartPulse,
+    text: 'Healthcare technology, data & analytics, AI/ML, digital health & specialized talent',
+  },
+  {
+    name: 'Oil & Gas',
+    icon: Fuel,
+    text: 'Upstream, downstream, drilling & subsurface',
+  },
+  {
+    name: 'BFSI',
+    icon: Banknote,
+    text: 'Banking, financial services & insurance talent & tech',
+  },
+  {
+    name: 'e-Governance',
+    icon: Landmark,
+    text: 'Digital platforms, smart governance & public sector technology solutions',
+  },
+];
+
 export function IndustryProfile() {
   return (
     <section className={`wrap ${styles.section}`} id="sectors">
       <span className="eyebrow">CROSS-DOMAIN EXPERTISE</span>
       <h2>Our focus sectors</h2>
       <p className={styles.intro}>
-        From engineering and IT to specialized industrial verticals.
+        Cross-domain expertise, from engineering and IT to specialized
+        industrial verticals.
       </p>
-      <dl className={styles.rows}>
-        {[
-          [
-            'Semiconductor',
-            'Chip design, embedded systems, VLSI & fabrication talent',
-          ],
-          [
-            'Healthcare',
-            'Healthcare technology, data & analytics, AI/ML, digital health & specialized talent',
-          ],
-          ['Oil & Gas', 'Upstream, downstream, drilling & subsurface'],
-          ['BFSI', 'Banking, financial services & insurance talent & tech'],
-          [
-            'e-Governance',
-            'Digital platforms, smart governance & public sector technology solutions',
-          ],
-        ].map(([title, text]) => (
-          <div key={title}>
-            <dt>{title}</dt>
-            <dd>{text}</dd>
-          </div>
+      <ul className={styles.sectors} data-reveal-grid>
+        {sectors.map(({ name, icon: Icon, text }) => (
+          <li key={name} data-reveal>
+            <Icon size={34} strokeWidth={1.4} aria-hidden />
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
         ))}
-      </dl>
-      <p>
-        Also serving Automotive, Railways, Healthcare and Engineering clients
-        globally.
-      </p>
+      </ul>
+      <div className={styles.also}>
+        <p>
+          Also serving Automotive, Railways, Healthcare and Engineering clients
+          globally.
+        </p>
+        <Link className="text-link" href="/contact/">
+          Discuss your sector <ArrowUpRight size={16} aria-hidden />
+        </Link>
+      </div>
       <div id="healthcare-technology" className={styles.subsection}>
         <span className="eyebrow">HEALTHCARE</span>
         <h2>Healthcare technology capability alignment</h2>
-        <p className={styles.intro}>
-          Powering Data, AI, Digital Engineering &amp; Technology Talent for
-          Next-Generation Healthcare
-        </p>
-        <p>
-          AI/ML · Data Engineering · Analytics · Cloud · Automation · Digital
-          Engineering · Technology Workforce
-        </p>
+        <p className={styles.intro}>{positioning}</p>
+        <p>{inline(capabilities)}</p>
         <Disciplines
           items={[
             [
@@ -401,6 +420,39 @@ export function EngineeringTalent() {
   );
 }
 
+const highlights = [
+  {
+    title: 'Structured & Scalable Delivery',
+    icon: Cog,
+    text: 'Industry best practices ensuring consistency and reliability',
+  },
+  {
+    title: 'SPOC-Led Engagement Model',
+    icon: UserRoundCheck,
+    text: 'Dedicated ownership with seamless coordination and governance',
+  },
+  {
+    title: 'Data-Driven Talent Strategy',
+    icon: ChartLine,
+    text: 'Insight-led hiring aligned to evolving business needs',
+  },
+  {
+    title: 'Advanced Recruitment Ecosystem',
+    icon: Workflow,
+    text: 'RMS & ATS platforms enabling speed and transparency',
+  },
+  {
+    title: 'Specialized Sourcing & Screening',
+    icon: ClipboardCheck,
+    text: 'Expert recruiters and domain-led evaluation approach',
+  },
+  {
+    title: 'Client-Centric Approach',
+    icon: Handshake,
+    text: 'Tailored solutions focused on long-term workforce success',
+  },
+];
+
 export function Workforce() {
   return (
     <section className={`wrap ${styles.section}`} id="workforce">
@@ -447,45 +499,19 @@ export function Workforce() {
         ]}
       />
       <h2>Lakshya workforce highlights</h2>
-      <dl className={styles.rows}>
-        {[
-          [
-            'Structured & Scalable Delivery',
-            'Industry best practices ensuring consistency and reliability',
-          ],
-          [
-            'SPOC-Led Engagement Model',
-            'Dedicated ownership with seamless coordination and governance',
-          ],
-          [
-            'Data-Driven Talent Strategy',
-            'Insight-led hiring aligned to evolving business needs',
-          ],
-          [
-            'Advanced Recruitment Ecosystem',
-            'RMS & ATS platforms enabling speed and transparency',
-          ],
-          [
-            'Specialized Sourcing & Screening',
-            'Expert recruiters and domain-led evaluation approach',
-          ],
-          [
-            'Client-Centric Approach',
-            'Tailored solutions focused on long-term workforce success',
-          ],
-        ].map(([title, text]) => (
-          <div key={title}>
-            <dt>{title}</dt>
-            <dd>{text}</dd>
-          </div>
+      <ul className={styles.highlights} data-reveal-grid>
+        {highlights.map(({ title, icon: Icon, text }) => (
+          <li key={title} data-reveal>
+            <Icon size={26} strokeWidth={1.5} aria-hidden />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
         ))}
-      </dl>
-      <details className={styles.details}>
-        <summary>
-          What sets Lakshya apart
-          <Plus aria-hidden />
-        </summary>
-        <dl className={styles.rows}>
+      </ul>
+      <div className={styles.subsection} id="usp">
+        <span className="eyebrow">LAKSHYA USP</span>
+        <h2>What sets Lakshya apart</h2>
+        <dl className={styles.usp}>
           {strengths.map(([title, text]) => (
             <div key={title}>
               <dt>{title}</dt>
@@ -493,7 +519,7 @@ export function Workforce() {
             </div>
           ))}
         </dl>
-      </details>
+      </div>
     </section>
   );
 }
@@ -503,41 +529,46 @@ export function ProjectStories() {
     <section className={`wrap ${styles.section}`} id="case-studies">
       <span className="eyebrow">CASE STUDIES</span>
       <h2>Government, data and AI projects</h2>
-      {caseStudies.map((study) => (
-        <details key={study.title} className={styles.details}>
+      <OpenFromHash />
+      {caseStudies.map((study, index) => (
+        <details
+          key={study.id}
+          id={study.id}
+          className={styles.details}
+          open={index === 0}
+        >
           <summary>
-            {study.title}
+            <span>
+              <small>USE CASE {index + 1}</small>
+              {study.title}
+            </span>
             <Plus aria-hidden />
           </summary>
           <div className={styles.story}>
-            {study.sections.map(({ title, points }) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <ul>
-                  {points.map((point) => (
-                    <li key={point}>{point}</li>
+            {[study.sections.slice(0, 3), study.sections.slice(3)].map(
+              (sections, side) => (
+                <div key={side}>
+                  {sections.map(({ title, points }) => (
+                    <div key={title}>
+                      <h3>{title}</h3>
+                      <ul>
+                        {points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
-              </div>
-            ))}
+                </div>
+              ),
+            )}
           </div>
         </details>
       ))}
-      <Marks
-        title="Top clients"
-        items={[
-          ['microsoft', 'Microsoft'],
-          ['procurement', 'Procurement Partners'],
-          ['ap-government', 'Andhra Pradesh State Government'],
-          ['reliance', 'Reliance Industries Limited'],
-          ['amd', 'AMD'],
-          ['atos', 'Atos'],
-          ['arx', 'ARX Smart Minds'],
-          ['italferr', 'Italferr'],
-          ['epragati', 'ePragati'],
-        ]}
-      />
-      <h2>What our clients say</h2>
+      <div className={styles.subsection} id="clients">
+        <h2>Clients &amp; testimonials</h2>
+        <Marks title="Top clients" items={topClients} />
+        <h3>What our clients say</h3>
+      </div>
       <div className={styles.quotes}>
         {[
           [
@@ -577,13 +608,13 @@ export function GlobalOffices() {
         Thank you for your interest in Lakshya. We look forward to working with
         you.
       </p>
-      <a href="mailto:partner@lakshya-soft.com" className="text-link">
-        partner@lakshya-soft.com <ArrowUpRight size={16} aria-hidden />
+      <a href={`mailto:${emails.partners}`} className="text-link">
+        {emails.partners} <ArrowUpRight size={16} aria-hidden />
       </a>
       <dl className={styles.rows}>
-        {offices.map(([country, , address]) => (
+        {offices.map(({ country, label, address }) => (
           <div key={country}>
-            <dt>{country}</dt>
+            <dt>{label}</dt>
             <dd>{address}</dd>
           </div>
         ))}

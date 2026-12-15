@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | Lakshya',
   },
   description:
-    'Lakshya Software Technologies. Explore AI, software engineering, enterprise platforms, cloud and engineering services. Based in Hyderabad, India.',
+    'Lakshya Software Technologies is a global technology, consulting and workforce solutions partner, headquartered in Hyderabad, India.',
 };
 
 export const viewport: Viewport = {

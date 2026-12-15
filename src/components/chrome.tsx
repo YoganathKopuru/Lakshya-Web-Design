@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { countries, emails } from '@/data/company';
 import { office } from '@/data/content';
 import { ClosingContact } from './closing-contact';
 import { BackToTop } from './back-to-top';
@@ -21,21 +22,23 @@ export function Footer() {
             <br />
             Possibilities, made real.
           </p>
-          <a href="mailto:contact@lakshya-soft.com">
-            contact@lakshya-soft.com <ArrowUpRight size={15} />
+          <a href={`mailto:${emails.business}`}>
+            {emails.business} <ArrowUpRight size={15} />
           </a>
         </div>
         <div>
           <h2>Explore</h2>
           <Link href="/services/">Expertise</Link>
           <Link href="/work/">Our work</Link>
+          <Link href="/industries/">Industries</Link>
           <Link href="/company/">Company</Link>
           <Link href="/careers/">Careers</Link>
         </div>
         <div>
           <h2>Connect</h2>
           <Link href="/contact/">Business enquiries</Link>
-          <a href="mailto:hr@lakshya-soft.com">Join our team</a>
+          <a href={`mailto:${emails.partners}`}>Partnerships</a>
+          <a href={`mailto:${emails.careers}`}>Join our team</a>
           <a
             href="https://www.linkedin.com/company/lakshya-software-technologies"
             target="_blank"
@@ -46,14 +49,11 @@ export function Footer() {
         </div>
         <div className="footer-location">
           <h2>Find us</h2>
-          <p>
-            {office.building}
-            <br />
-            {office.address}
-          </p>
-          <a href={office.maps} target="_blank" rel="noreferrer">
+          <p>{office.address}</p>
+          <a href={office.directions} target="_blank" rel="noreferrer">
             Get directions <ArrowUpRight size={15} />
           </a>
+          <Link href="/contact/#offices">{countries}</Link>
         </div>
       </div>
       <div className="wrap footer-bottom">

@@ -1,11 +1,20 @@
 .section {
   --heading: var(--navy);
   --highlight: #00a99d;
+  /* The deck alternates two solid panels; white text must pass AA on both. */
+  --panel: var(--navy);
+  --panel-alt: #0a776a;
   padding-block: clamp(48px, 6vw, 88px);
   border-bottom: 1px solid var(--line);
 }
 :global([data-theme='midnight']) .section {
   --heading: var(--ink);
+  --panel: linear-gradient(150deg, #182184, #10164f);
+  --panel-alt: linear-gradient(150deg, #0c4f55, #0a2c3d);
+}
+:global([data-theme='corporate']) .section {
+  --panel: var(--blue);
+  --panel-alt: #007d74;
 }
 .section h2 {
   color: var(--heading);
@@ -51,7 +60,6 @@
   margin-block: 32px;
 }
 .directory a,
-.locationList a,
 .details summary {
   display: flex;
   align-items: center;
@@ -66,7 +74,6 @@
   font-size: clamp(15px, 1.3vw, 19px);
 }
 .directory svg,
-.locationList svg,
 .details svg {
   color: var(--teal);
   transition: transform 0.3s ease;
@@ -78,16 +85,25 @@
   transform: translate(2px, -2px);
 }
 .section .stats {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: 1.35fr 1.15fr 1fr;
+  gap: 14px 24px;
   margin-top: 32px;
-  max-width: 520px;
+  max-width: 600px;
 }
 .stats div {
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  flex-direction: column;
+}
+.stats dd {
+  order: -1;
+}
+.section .stats .statNote {
+  order: 1;
+  margin-top: 4px;
+  font: 400 12px/1.5 var(--font-body);
+  letter-spacing: 0;
+  color: var(--muted);
 }
 .stats dt {
   font-size: clamp(12px, 1.1vw, 15px);
@@ -97,6 +113,61 @@
   font: 600 clamp(30px, 4.1vw, 64px)/1.15 var(--font-display);
   letter-spacing: -0.055em;
   color: var(--blue);
+}
+.locations {
+  align-self: start;
+  padding: clamp(24px, 2.6vw, 38px);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.section .locations h3 {
+  color: white;
+  margin-bottom: 14px;
+}
+.section .locations ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.section .locations li + li {
+  margin: 0;
+}
+.section .locations a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: #eef4ff;
+  font-size: 15px;
+}
+.section .locations a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.section .locations a:hover svg {
+  transform: none;
+}
+.strengths {
+  margin-top: clamp(32px, 4vw, 52px);
+}
+.section .strengths ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.section .strengths li {
+  margin: 0;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 14px;
+  font-weight: 550;
 }
 .marks {
   margin: 44px 0;
@@ -150,10 +221,17 @@
   width: 62%;
   aspect-ratio: 1;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  color: var(--heading);
   border-radius: 50%;
   background: var(--paper);
   font: 600 clamp(17px, 1.55vw, 23px) var(--font-display);
+}
+.ring small {
+  color: var(--muted);
+  font: 400 13px var(--font-body);
 }
 .portfolio dl > div {
   border-top: 1px solid var(--line);
@@ -225,6 +303,92 @@
 .subsection {
   margin-top: 72px;
 }
+.section .sectors,
+.section .highlights {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 32px 0;
+  padding: 0;
+}
+.section .sectors {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.section .sectors li,
+.section .highlights li {
+  margin: 0;
+  border-radius: var(--radius);
+}
+.sectors li {
+  display: flex;
+  flex-direction: column;
+  min-height: 268px;
+  padding: clamp(20px, 1.8vw, 28px);
+  background: var(--panel);
+}
+.sectors li:nth-child(even) {
+  background: var(--panel-alt);
+}
+.section .sectors :is(h3, p, svg) {
+  color: white;
+}
+.sectors svg {
+  margin-bottom: auto;
+}
+.sectors h3 {
+  margin: 28px 0 10px;
+}
+.section .sectors p {
+  min-height: 6.4em;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+.also p {
+  margin: 0;
+}
+.section .highlights {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.highlights li {
+  padding: clamp(22px, 2.1vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.highlights svg {
+  color: var(--highlight);
+}
+.highlights h3 {
+  margin: 22px 0 8px;
+  font-size: 18px;
+}
+.highlights p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.usp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 5vw, 78px);
+}
+.usp > div {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.usp dt {
+  color: var(--heading);
+  font-size: 17px;
+}
+.usp dd {
+  margin-top: 6px;
+  line-height: 1.65;
+}
 .distribution dl > div {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -263,6 +427,16 @@
 .details summary::-webkit-details-marker {
   display: none;
 }
+.details summary small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--teal);
+  font: 650 12px/1.4 var(--font-body);
+  letter-spacing: 0.16em;
+}
+.details {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
 .details[open] summary svg {
   transform: rotate(45deg);
 }
@@ -271,20 +445,37 @@
   outline-offset: 4px;
 }
 .story {
-  padding: clamp(18px, 3vw, 42px);
-  gap: 32px 52px;
-  background: var(--surface);
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.story > div {
+  display: grid;
+  align-content: start;
+  gap: 30px;
+  padding: clamp(22px, 3vw, 42px);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  margin-bottom: 28px;
+  background: var(--surface);
+}
+.story > div:last-child {
+  border-color: transparent;
+  background: var(--panel);
 }
 .story h3 {
   font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--blue);
 }
+.story > div:last-child :is(h3, ul) {
+  color: white;
+}
+.story > div:last-child li::marker {
+  color: #8fe6db;
+}
 .quotes {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+  margin-top: 20px;
 }
 .quotes figure {
   display: flex;
@@ -308,12 +499,26 @@
   .marks {
     grid-template-columns: 1fr;
   }
+  .section .sectors,
+  .section .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sectors li {
+    min-height: 0;
+  }
+  .sectors li:last-child {
+    grid-column: 1 / -1;
+  }
+  .section .sectors p {
+    min-height: 0;
+  }
 }
 @media (max-width: 760px) {
   .split,
   .portfolio,
   .story,
-  .quotes {
+  .quotes,
+  .usp {
     grid-template-columns: 1fr;
   }
   .ring {
@@ -349,9 +554,13 @@
   .disciplines h3 {
     min-height: 0;
   }
+  .section .sectors,
+  .section .highlights {
+    grid-template-columns: 1fr;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .details[open] > :is(.story, .rows) {
+  .details[open] > .story {
     animation: expand 0.32s ease-out;
   }
   @keyframes expand {

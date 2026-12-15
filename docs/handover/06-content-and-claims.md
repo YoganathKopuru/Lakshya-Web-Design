@@ -8,15 +8,48 @@ verifiable source.**
 
 ## Verified or sourced
 
-| Content                                  | Source                                                                                                   |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Office name, address, map, coordinates   | `src/data/content.ts` (confirmed with the company)                                                       |
-| Service names, areas and structure       | The original Lakshya site, carried over                                                                  |
-| Contact e-mail addresses                 | Business and HR addresses supplied by the company                                                        |
-| The ERP delivery for cable manufacturing | Published on the original site (the only fact in the Work manufacturing story)                           |
-| Review excerpts and rating (Careers)     | A dated manual snapshot with links; see `design/glassdoor-source-notes.md`. Refresh before public launch |
-| Fonts                                    | Self-hosted; licences in `public/fonts/`                                                                 |
-| The Instruments film images              | Public domain or CC0, each with a recorded source and licence (see [05](05-instruments-film.md))         |
+| Content                                                      | Source                                                                                                   |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Office addresses, figures, clients, partners, certifications | `src/data/company.ts`, from the company profile deck (see below)                                         |
+| Service names, areas and structure                           | The original Lakshya site, carried over                                                                  |
+| Contact e-mail addresses                                     | Business and HR addresses supplied by the company                                                        |
+| The ERP delivery for cable manufacturing                     | Published on the original site (the only fact in the Work manufacturing story)                           |
+| Review excerpts and rating (Careers)                         | A dated manual snapshot with links; see `design/glassdoor-source-notes.md`. Refresh before public launch |
+| Fonts                                                        | Self-hosted; licences in `public/fonts/`                                                                 |
+| The Instruments film images                                  | Public domain or CC0, each with a recorded source and licence (see [05](05-instruments-film.md))         |
+
+## Company profile deck (signature branch)
+
+Management asked for the site to carry the company profile deck ("Lakshya
+Software Technologies", 16 pages, September 2026). The deck wins where the
+earlier site disagreed. `tests/company-profile.spec.ts` checks the facts page by
+page.
+
+| Deck page                 | On the site                                                       |
+| ------------------------- | ----------------------------------------------------------------- |
+| 1 Cover                   | Home hero (Corporate, the default theme), Industries > Healthcare |
+| 2 Company overview        | Home > Company profile, Company                                   |
+| 3 Why Lakshya             | Why Lakshya > Technology and talent                               |
+| 4 Capability portfolio    | Expertise                                                         |
+| 5 Healthcare alignment    | Industries > Healthcare technology                                |
+| 6 Engineering talent      | Expertise > AI & Data Engineering                                 |
+| 7 Focus sectors           | Industries                                                        |
+| 8 Workforce highlights    | Why Lakshya                                                       |
+| 9 USP                     | Why Lakshya > What sets Lakshya apart                             |
+| 10-13 Use cases 1-4       | Work > Case studies, linked from Home                             |
+| 14 Clients & testimonials | Home > Top clients, Work > Clients & testimonials                 |
+| 15 Partners, memberships  | Company > Partners, memberships & certifications                  |
+| 16 Global offices         | Contact, footer (headquarters and countries)                      |
+
+Replaced on 2026-12-15 because the deck says otherwise: "350+ projects" (now 350+
+professionals), "99% client satisfaction" and "10+ years" (not in the deck), the
+Serenity Square address (now Rohini Layout Road), and the earlier client strip
+(Metso, Allstate, PayPal, Qualcomm, Broadcom, Deloitte, Synopsys).
+
+Raise with management: ISO/TC 260 is the ISO committee for human resource
+management, not a certifiable standard, so "4 ISO certifications" can be
+challenged. The deck is the healthcare edition of the profile, so its cover line
+("for Next-Generation Healthcare") speaks to one sector.
 
 ## Illustrative (labelled as such on the page)
 
@@ -37,15 +70,15 @@ verifiable source.**
 
 ## Needs confirmation before public launch
 
-| Item                                                                                        | Why                                                                                                                                                |
-| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Headline figures** (350+ projects, 99% client satisfaction, 10+ years, since 2015)        | Flagged in `design/architecture-review-2026-11-23.md`: shown without a published source. Verify or remove.                                         |
-| **Client logos**                                                                            | Shown under "organizations featured on the original Lakshya client showcase". Confirm permission, and the Synopsys logo approval is still pending. |
-| **Case studies** (workflow automation, healthcare monitoring)                               | Marked "case study forthcoming". Replace only with approved stories.                                                                               |
-| **New copy** (homepage, service and industry descriptions, page introductions, form labels) | Supplied during a design review; marketing should approve before launch.                                                                           |
-| **Open vacancies and applications**                                                         | Careers lists none; HR owns openings and any ATS integration.                                                                                      |
-| **Other stock footage**                                                                     | Industry cards, Company, Why Lakshya and Careers use stock videos labelled "Stock footage". Replace or confirm licences.                           |
-| **Privacy policy copy**                                                                     | Needs legal approval based on what is actually collected (currently nothing is stored server-side).                                                |
+| Item                                                                                        | Why                                                                                                                      |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Figures with no source in the deck** ("Established 2015", "8 connected practices")        | 2015 comes from the earlier lakshya-soft.com site; 8 is the number of service pages. Confirm or remove.                  |
+| **Client, partner and membership logos; named testimonials**                                | Taken from the deck. Confirm each organization and person agreed to appear on a public website.                          |
+| **Case studies** (workflow automation, healthcare monitoring)                               | Marked "case study forthcoming". Replace only with approved stories.                                                     |
+| **New copy** (homepage, service and industry descriptions, page introductions, form labels) | Supplied during a design review; marketing should approve before launch.                                                 |
+| **Open vacancies and applications**                                                         | Careers lists none; HR owns openings and any ATS integration.                                                            |
+| **Other stock footage**                                                                     | Industry cards, Company, Why Lakshya and Careers use stock videos labelled "Stock footage". Replace or confirm licences. |
+| **Privacy policy copy**                                                                     | Needs legal approval based on what is actually collected (currently nothing is stored server-side).                      |
 
 ## Owners to assign (from `design/release-readiness.md`)
 

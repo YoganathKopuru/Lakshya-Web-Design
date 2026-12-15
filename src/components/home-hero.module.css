@@ -49,6 +49,16 @@
 :global([data-theme='corporate']) .hero :is(.badge, .description, .time) {
   color: white;
 }
+.capabilities {
+  max-width: 860px;
+  margin: 14px auto 0;
+  font-size: 14px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+:global([data-theme='corporate']) .hero .capabilities {
+  color: var(--mint);
+}
 :global([data-theme='corporate']) .primary {
   color: var(--night);
   background: white;

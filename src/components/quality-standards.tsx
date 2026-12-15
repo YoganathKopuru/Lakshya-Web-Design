@@ -1,23 +1,27 @@
+import Link from 'next/link';
+import { certifications } from '@/data/company';
+
+const codes = Object.fromEntries(certifications);
 const standards = [
   [
-    'ISO 9001:2015',
+    codes['9001'],
     'Quality management',
     'A framework for consistent services and customer expectations.',
   ],
   [
-    'ISO/IEC 27001:2022',
+    codes['27001'],
     'Information security',
     'A management framework for protecting information and managing risks.',
   ],
   [
-    'ISO 45001:2018',
+    codes['45001'],
     'Health and safety',
     'A framework for safer, healthier workplaces.',
   ],
   [
-    'TC-260',
-    'Talent competency',
-    'A people-focused standard listed in Lakshya’s quality framework.',
+    codes.tc260,
+    'Human resource management',
+    'A people-focused framework for workforce and talent practices.',
   ],
 ];
 export function QualityStandards() {
@@ -31,8 +35,8 @@ export function QualityStandards() {
           <span className="muted">Trust is built in.</span>
         </h2>
         <p>
-          Our original website highlights these standards as part of Lakshya’s
-          commitment to quality, security, safety and people.
+          Four certifications support Lakshya’s commitment to quality, security,
+          safety and people.
         </p>
       </div>
       <div className="standards-grid">
@@ -46,12 +50,8 @@ export function QualityStandards() {
         ))}
       </div>
       <p className="content-note">
-        Standards listed on{' '}
-        <a href="https://www.lakshya-soft.com/#/quality">
-          Lakshya’s original quality page
-        </a>
-        . Certification scope and current validity should be confirmed with our
-        team.
+        Need certificate details for your vendor assessment?{' '}
+        <Link href="/contact/">Ask our team</Link> for scope and validity.
       </p>
     </section>
   );

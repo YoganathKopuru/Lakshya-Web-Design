@@ -9,7 +9,7 @@ import { HeroArt } from '@/components/hero-art';
 import { HeroAurora } from '@/components/hero-aurora';
 export const metadata = pageMetadata(
   'Why Lakshya',
-  'Find your starting point with Lakshya: technology, careers and collaboration.',
+  'Why organizations choose Lakshya: technology capability, scalable talent delivery, SPOC-led engagement and flexible workforce models.',
   '/why-lakshya/',
 );
 const audiences = [

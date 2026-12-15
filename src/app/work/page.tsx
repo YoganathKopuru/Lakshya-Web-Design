@@ -43,13 +43,21 @@ export default function Work() {
           </Curtain>
         </h1>
         <p>
-          A look at the areas where Lakshya has delivered technology solutions.
           Explore four projects spanning government services, field surveys and
-          AI engineering.
+          AI engineering, then the wider areas where Lakshya delivers.
         </p>
       </section>
       <ProjectStories />
-      <section className="section wrap work-list">
+      <section
+        className="section wrap work-list"
+        aria-labelledby="delivery-areas"
+      >
+        <div className="section-head">
+          <div>
+            <span className="eyebrow">DELIVERY AREAS</span>
+            <h2 id="delivery-areas">Where our teams deliver.</h2>
+          </div>
+        </div>
         {projectAreas.map((p) => (
           <article className="work-row" id={p.type} key={p.type} data-reveal>
             <div className="work-media" data-editorial-zoom>
@@ -57,7 +65,7 @@ export default function Work() {
             </div>
             <div>
               <span className="eyebrow">{p.category}</span>
-              <h2>{p.title}</h2>
+              <h3>{p.title}</h3>
               <p>{p.text}</p>
               <dl className="project-story">
                 {['THE CHALLENGE', 'DELIVERY FOCUS', 'INTENDED VALUE'].map(
@@ -69,10 +77,6 @@ export default function Work() {
                   ),
                 )}
               </dl>
-              <span className="tag">
-                Project area · detailed case study forthcoming
-              </span>
-              <br />
               <Link className="text-link" href={`/services/${p.service}/`}>
                 Explore related expertise <ArrowUpRight size={17} />
               </Link>
@@ -80,7 +84,7 @@ export default function Work() {
           </article>
         ))}
         <div className="industry-card">
-          <span className="eyebrow">MORE DELIVERY AREAS</span>
+          <span className="eyebrow">ALSO IN OUR EXPERIENCE</span>
           <h3 style={{ marginTop: 16 }}>
             People, inventory and enterprise operations.
           </h3>
@@ -101,6 +105,6 @@ export default function Work() {
 
 export const metadata = pageMetadata(
   'Our work',
-  'Explore Lakshya delivery areas in manufacturing ERP, workflow automation and healthcare monitoring.',
+  'Read Lakshya case studies in e-Governance, field survey digitization, e-Office analytics and AI/ML engineering, with client testimonials.',
   '/work/',
 );

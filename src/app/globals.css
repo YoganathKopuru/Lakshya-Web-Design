@@ -213,6 +213,17 @@ textarea:focus-visible {
 .text-link:hover {
   color: var(--teal);
 }
+/* A taller hit area for small links, without moving anything around them. */
+.text-link,
+.closing-email {
+  position: relative;
+}
+.text-link::after,
+.closing-email::after {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
 .section {
   padding-top: 98px;
   padding-bottom: 98px;
@@ -1085,6 +1096,15 @@ textarea:focus-visible {
 .related-link:hover {
   background: #eff5ef;
 }
+.industry-intro {
+  padding-top: clamp(56px, 7vw, 100px);
+}
+.industry-intro h2 {
+  margin-top: 16px;
+}
+.industry-intro + .section {
+  padding-top: 36px;
+}
 .industry-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1126,7 +1146,7 @@ textarea:focus-visible {
 [data-reveal]:focus-within [data-reveal-part] {
   opacity: 1 !important;
 }
-.work-row h2 {
+.work-row h3 {
   font-size: 33px;
   margin: 18px 0;
 }
@@ -1807,7 +1827,7 @@ textarea:focus-visible {
   .work-row {
     gap: 30px;
   }
-  .work-row h2 {
+  .work-row h3 {
     font-size: 28px;
   }
   .contact-layout {
@@ -2175,7 +2195,7 @@ textarea:focus-visible {
   .work-row .project-visual {
     height: 240px;
   }
-  .work-row h2 {
+  .work-row h3 {
     font-size: 29px;
   }
   .work-list {
@@ -2475,7 +2495,7 @@ textarea:focus-visible {
 }
 .people-story p,
 .people-story li {
-  color: #607587;
+  color: #566a7c;
   line-height: 1.8;
   font-size: 14px;
 }
@@ -2699,6 +2719,10 @@ textarea:focus-visible {
 }
 .industry-grid .industry-card {
   padding-right: 30%;
+}
+/* These lines run over footage, so they take a deeper ink than body copy. */
+:root:not([data-theme='midnight']) .industry-grid .industry-card p {
+  color: #2f3b57;
 }
 .industry-video {
   position: absolute;

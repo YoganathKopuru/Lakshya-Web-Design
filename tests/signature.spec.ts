@@ -1,14 +1,22 @@
 import { expect, test } from '@playwright/test';
 
-test('Midnight is the default and a chosen theme persists', async ({
+test('Corporate is the default and a chosen theme persists', async ({
   page,
 }) => {
   // Two full page loads plus a theme transition: allow for slow CI hosts.
   test.slow();
   await page.goto('/');
   const root = page.locator('html');
-  await expect(root).toHaveAttribute('data-theme', 'midnight');
+  await expect(root).toHaveAttribute('data-theme', 'corporate');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    'content',
+    '#0b57c9',
+  );
   // Each theme shows its own logo artwork, exactly one at a time.
+  await expect(page.locator('.brand-logo-clean')).toBeVisible();
+  await expect(page.locator('.brand-logo-midnight')).toBeHidden();
+  await page.getByRole('radio', { name: 'Midnight theme' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'midnight');
   await expect(page.locator('.brand-logo-midnight')).toBeVisible();
   await expect(page.locator('.brand-logo-midnight')).toHaveAttribute(
     'src',
@@ -40,7 +48,6 @@ test('Corporate opens the company profile and carries through to project stories
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.getByRole('radio', { name: 'Corporate theme' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
     'Technology & Digital Transformation',
   );
@@ -52,6 +59,9 @@ test('Corporate opens the company profile and carries through to project stories
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'corporate');
   const stories = page.locator('#case-studies details');
   await expect(stories).toHaveCount(4);
+  // The first story is already open, so the section never reads as a list
+  // of closed titles.
+  await expect(stories.first()).toHaveAttribute('open', '');
   await stories.last().locator('summary').click();
   await expect(stories.last().getByText('BUSINESS OUTCOMES')).toBeVisible();
 });
@@ -286,7 +296,7 @@ test('work and industries open with cards drawn from their own content', async (
   }
 });
 
-test('inner heroes carry their own line art in both themes', async ({
+test('inner heroes carry their own line art in the light themes', async ({
   page,
   isMobile,
 }) => {

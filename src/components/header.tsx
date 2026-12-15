@@ -81,6 +81,13 @@ export function Header() {
           id="primary-nav"
           className={open ? 'nav open' : 'nav'}
           aria-label="Main navigation"
+          // Choosing the page you are already on changes no pathname, so the
+          // menu has to close on the choice itself, not only on navigation.
+          onClick={(event) => {
+            if (!(event.target as Element).closest('a')) return;
+            setOpen(false);
+            setMega(false);
+          }}
         >
           <div className="expertise-nav">
             <button

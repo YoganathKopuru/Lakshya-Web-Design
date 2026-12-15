@@ -311,12 +311,15 @@
    A dot on the pointer and a ring on a spring. These rules replace the
    earlier follower ring in globals.css. */
 :root {
+  /* Nodes on the hero line art take the colour of the card behind them. */
+  --art-node: var(--navy);
   --cursor-ring: #1f9c86;
   --cursor-fill: #40d6b61f;
   --cursor-pill: #c9efdb;
   --cursor-pill-ink: #07063a;
 }
 :root[data-theme='midnight'] {
+  --art-node: #05060f;
   --cursor-ring: #46d3b3;
   --cursor-fill: #46d3b31a;
 }

@@ -32,9 +32,8 @@ export default function Careers() {
           <BriefcaseBusiness size={34} strokeWidth={1.3} />
           <h2>Let’s find your next opportunity.</h2>
           <p>
-            Current openings are not displayed on this preview. Contact our HR
-            team for available roles, or share your resume and the kind of work
-            you’re looking for.
+            Contact our HR team for current openings, or share your resume and
+            the kind of work you’re looking for.
           </p>
           <a
             className="button button-dark"

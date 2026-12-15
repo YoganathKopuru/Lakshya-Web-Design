@@ -80,6 +80,19 @@ test('Escape restores focus to the expertise trigger', async ({
   await expect(trigger).toBeFocused();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
+test('choosing the current page still closes the phone menu', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/industries/');
+  const nav = page.locator('#primary-nav');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await expect(nav).toHaveClass(/open/);
+  await nav.getByRole('link', { name: 'Industries' }).click();
+  await expect(nav).not.toHaveClass(/open/);
+  // The page scrolls again once the menu is gone.
+  await expect(page.locator('html')).not.toHaveCSS('overflow-y', 'hidden');
+});
 test('service diagrams autoplay without controls and respect reduced motion', async ({
   page,
 }) => {
@@ -108,11 +121,13 @@ test('contact pairs the office map with a direct directions link', async ({
   // The map is only requested as the visitor approaches it.
   await expect(map).toHaveCount(0);
   await office.scrollIntoViewIfNeeded();
-  await expect(office.getByText(/Plot #37 & 38/)).toBeVisible();
-  await expect(map).toHaveAttribute('src', /17\.4416029%2C78\.3825443/);
+  await expect(
+    office.getByText(/Plot No\.14, Rohini Layout Road/),
+  ).toBeVisible();
+  await expect(map).toHaveAttribute('src', /q=3rd%20Floor.*Rohini%20Layout/);
   await expect(office.locator('[data-loaded]')).toHaveCount(1);
   await expect(office.locator('[aria-busy="false"]')).toHaveCount(1);
   await expect(
     office.getByRole('link', { name: 'Get directions' }),
-  ).toHaveAttribute('href', 'https://maps.app.goo.gl/HRKtQG2ZDugDw7hb6');
+  ).toHaveAttribute('href', /maps\/search\/.*Rohini%20Layout/);
 });

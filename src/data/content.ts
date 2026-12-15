@@ -1,10 +1,12 @@
+import { offices } from './company';
+
+/** The headquarters, with its map links built from the published address. */
+const [headquarters] = offices;
+const mapQuery = encodeURIComponent(headquarters.address);
 export const office = {
-  name: 'Hyderabad',
-  building: 'RENT A DESK – Mind Space',
-  address:
-    'Plot #37 & 38, Serinity Square, Madhapur, Hyderabad, Telangana 500081',
-  maps: 'https://maps.app.goo.gl/HRKtQG2ZDugDw7hb6',
-  coordinates: { latitude: 17.4416029, longitude: 78.3825443 },
+  address: headquarters.address,
+  directions: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+  embed: `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`,
 };
 
 export const services = [

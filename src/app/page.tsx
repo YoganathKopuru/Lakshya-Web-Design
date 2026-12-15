@@ -50,6 +50,6 @@ export default function Home() {
 
 export const metadata = pageMetadata(
   'Lakshya | Technology, with purpose.',
-  'Explore AI, software engineering, enterprise platforms and technology services from Lakshya Software Technologies in Hyderabad.',
+  'A global technology, consulting and workforce solutions partner. Explore data, AI, software, cloud and engineering services from Lakshya Software Technologies.',
   '/',
 );

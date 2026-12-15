@@ -6,6 +6,7 @@ import { DeliveryConsole } from './delivery-console';
 import { Curtain } from './curtain';
 import { AuroraShader } from './aurora-shader';
 import { HyderabadTime } from './hyderabad-time';
+import { capabilities, inline, positioning } from '@/data/company';
 import styles from './home-hero.module.css';
 
 /**
@@ -54,10 +55,10 @@ export function HomeHero() {
             For businesses modernizing operations, building connected products
             or expanding their technical teams.
           </span>
-          <span className={styles.corporate}>
-            Powering Data, AI, Digital Engineering &amp; Technology Talent for
-            Next-Generation Healthcare
-          </span>
+          <span className={styles.corporate}>{positioning}</span>
+        </p>
+        <p className={`${styles.capabilities} ${styles.corporate}`}>
+          {inline(capabilities, '|')}
         </p>
         <div className={styles.actions}>
           <Link className={styles.primary} href="/contact/">

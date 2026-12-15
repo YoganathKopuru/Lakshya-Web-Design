@@ -1,26 +1,15 @@
 import Link from 'next/link';
+import { topClients } from '@/data/company';
 import styles from './client-showcase.module.css';
-
-const clients = [
-  'AMD',
-  'Atos',
-  'Metso',
-  'Allstate',
-  'PayPal',
-  'Qualcomm',
-  'Broadcom',
-  'Deloitte',
-  'Synopsys',
-];
 
 export function ClientShowcase() {
   return (
     <section className={styles.section} aria-labelledby="client-heading">
       <div className="wrap">
         <div className={styles.heading} data-reveal>
-          <span className={styles.kicker}>Working together</span>
+          <span className={styles.kicker}>Top clients</span>
           <h2 id="client-heading">Connections that move ideas forward.</h2>
-          <p>Organizations featured on the original Lakshya client showcase.</p>
+          <p>Enterprises and public institutions among our top clients.</p>
         </div>
         <div
           className={styles.viewport}
@@ -36,13 +25,13 @@ export function ClientShowcase() {
                 key={String(duplicate)}
                 role="list"
               >
-                {clients.map((name) => (
+                {topClients.map(([file, name]) => (
                   <li className={styles.item} key={name}>
                     <img
-                      src={`/images/clients/white/${name.toLowerCase()}.png`}
+                      src={`/images/profile/${file}.webp`}
                       alt={duplicate ? '' : name}
-                      width={400}
-                      height={176}
+                      width={480}
+                      height={264}
                       decoding="async"
                     />
                   </li>
@@ -52,6 +41,7 @@ export function ClientShowcase() {
           </div>
         </div>
         <div className={styles.followup}>
+          <Link href="/work/#clients">Read what our clients say ↗</Link>
           <Link href="/services/quality-managed-services/">
             Explore our quality framework ↗
           </Link>

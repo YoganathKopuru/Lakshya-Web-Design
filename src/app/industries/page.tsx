@@ -68,9 +68,11 @@ export default function Industries() {
           and build around the people who use your systems.
         </p>
       </section>
-      <h2 id="industries-list" className="visually-hidden">
-        Industries we serve
-      </h2>
+      <IndustryProfile />
+      <div className="wrap industry-intro">
+        <span className="eyebrow">IN DAY-TO-DAY OPERATIONS</span>
+        <h2 id="industries-list">How that looks in practice.</h2>
+      </div>
       <section
         className="section wrap industry-grid"
         aria-labelledby="industries-list"
@@ -88,7 +90,6 @@ export default function Industries() {
           </article>
         ))}
       </section>
-      <IndustryProfile />
       <ContactBand />
     </main>
   );
@@ -96,6 +97,6 @@ export default function Industries() {
 
 export const metadata = pageMetadata(
   'Industries',
-  'Explore Lakshya technology capabilities across manufacturing, healthcare, public services and other industries.',
+  'Explore Lakshya’s focus sectors: semiconductor, healthcare, oil & gas, BFSI and e-Governance, with technology and talent for each.',
   '/industries/',
 );
