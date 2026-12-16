@@ -4,6 +4,7 @@ import { countries, emails } from '@/data/company';
 import { office } from '@/data/content';
 import { ClosingContact } from './closing-contact';
 import { BackToTop } from './back-to-top';
+import { FooterWordmark } from './footer-wordmark';
 export { Header } from './header';
 
 export function ContactBand() {
@@ -61,9 +62,7 @@ export function Footer() {
         <span>Built around people. Powered by technology.</span>
         <BackToTop />
       </div>
-      <div className="footer-mega" aria-hidden="true">
-        <span data-footer-mega>lakshya</span>
-      </div>
+      <FooterWordmark />
     </footer>
   );
 }

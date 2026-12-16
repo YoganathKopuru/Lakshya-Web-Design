@@ -71,10 +71,11 @@
 :root[data-theme='corporate'] [data-console] {
   background: linear-gradient(135deg, #063e97, #092c66 80%);
 }
-:root[data-theme='corporate'] .footer-mega span {
-  background: linear-gradient(180deg, #d9e8ff 0%, #6fa4f5 55%, #0b57c900 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+:root[data-theme='corporate'] .footer-mega {
+  --mega-fill: linear-gradient(180deg, #d9e8ff 0%, #6fa4f5 55%, #0b57c900 100%);
+  --mega-core: #e0f7f4;
+  --mega-light: #14c4b6;
+  --mega-trail: #00a99dcc;
 }
 :root[data-theme='corporate'] .footer-grid h2,
 :root[data-theme='corporate'] .footer-bottom {

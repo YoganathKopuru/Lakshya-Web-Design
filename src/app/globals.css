@@ -3041,22 +3041,51 @@ html.lenis.lenis-smooth {
   padding-top: 2vw;
   user-select: none;
 }
-.footer-mega span {
+.footer-mega-word {
   display: block;
+  position: relative;
   font-family: var(--font-display);
   font-size: clamp(88px, 24.5vw, 360px);
   font-weight: 750;
   letter-spacing: -0.075em;
   text-align: center;
-  background: linear-gradient(
-    180deg,
-    var(--navy) 0%,
-    var(--teal) 70%,
-    #83d8b8 100%
-  );
+  white-space: nowrap;
+}
+/* Each letter paints the theme's fill, with two lights over it that follow
+   the pointer (footer-wordmark.tsx). The padding gives the tight letters
+   room to paint their full shape, and enough below the page edge that a
+   risen letter never shows where it ends; the margins take it back. */
+.footer-mega-letter {
+  --reach: calc(var(--glow, 0) * 1em);
+  --below: 0.06em;
+  display: inline-block;
+  padding: 0 0.1em var(--below);
+  margin: 0 -0.1em calc(var(--below) * -1) calc(var(--kern, 0em) - 0.1em);
+  background:
+    radial-gradient(
+      circle calc(var(--reach) * 0.62) at var(--lead-x, 50%) var(--lead-y, 50%),
+      var(--mega-core) 0%,
+      var(--mega-light) 34%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle calc(var(--reach) * 1.05) at var(--trail-x, 50%)
+        var(--trail-y, 50%),
+      var(--mega-trail) 0%,
+      transparent 100%
+    ),
+    var(--mega-fill) 0 0 / 100% calc(100% - var(--below)) no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  translate: 0 calc(var(--lift, 0) * -0.045em);
+}
+/* The font's own kerning for "ks" and "ya", which separate letters lose. */
+.footer-mega-letter:nth-child(4) {
+  --kern: -0.01em;
+}
+.footer-mega-letter:nth-child(7) {
+  --kern: -0.02em;
 }
 
 /* ── Clean layer (Kelder-inspired, 2026-11-24) ──────────────────────────
@@ -3253,11 +3282,11 @@ p {
   border-top-color: #ffffff1a;
   color: #8f9ad3;
 }
-.footer-mega span {
-  background: linear-gradient(180deg, #c9d6ff 0%, #6f8cff 55%, #2f55d800 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.footer-mega {
+  --mega-fill: linear-gradient(180deg, #c9d6ff 0%, #6f8cff 55%, #2f55d800 100%);
+  --mega-core: #effff8;
+  --mega-light: #7fe3c6;
+  --mega-trail: #5f7dffcc;
 }
 
 /* Inner page heads: a soft blue wash from the header down. */

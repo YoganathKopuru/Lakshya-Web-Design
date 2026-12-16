@@ -78,16 +78,17 @@
     radial-gradient(60% 50% at 15% 100%, #3b44e033, transparent 70%),
     var(--paper);
 }
-:root[data-theme='midnight'] .footer-mega span {
-  background: linear-gradient(
+:root[data-theme='midnight'] .footer-mega {
+  --mega-fill: linear-gradient(
     180deg,
     #8e9bff 0%,
     #3f6fe0 38%,
     #1fbf9f 72%,
     #1fbf9f00 100%
   );
-  -webkit-background-clip: text;
-  background-clip: text;
+  --mega-core: #f1fffa;
+  --mega-light: #7cf0d2;
+  --mega-trail: #6f8cffcc;
 }
 
 /* Inner page heads: an indigo glow rather than a pale wash. */

@@ -58,6 +58,17 @@ type set with confidence.
 | Cards on mid-size screens | From 801 to 1111 px a card headline scales from 47 px (its size below 801 px) to 60 px instead of jumping to 60 px, which left only 60 to 170 px beside it. From 761 to 1279 px the line art narrows and fades in from the left; the Work and Industries pieces are also narrowed further and lifted up to 1180 px so they sit beside the headline and above the paragraph. Measured clear of all card text at widths from 761 to 1920 px, apart from one barely visible strand (14 % opacity) on Work at 801 px. Why Lakshya's older converging lines still pass behind part of its text, and were left as they were.                                                                                                                                                                                       |
 | Scroll scenes             | Scenes are measured again once the page's entrance animations settle (at most four seconds), because ScrollTrigger measures through transforms: on a slow machine the console's scene was measured while the console was still rising and stopped just short of flat. `<html data-motion="ready">` now follows that measurement.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
+## Footer: room above it, and a wordmark that answers the mouse
+
+- Clean and Corporate leave 52 to 78 px of paper between the closing panel
+  and the solid footer (`closing-contact.module.css`). Midnight keeps them
+  touching, because its page and footer are the same night.
+- The large "lakshya" answers the mouse as the page heroes do
+  (`footer-wordmark.tsx`): a light glides after the cursor inside the
+  letters, a second one trails it, and the nearest letters rise a little.
+  Each theme sets its own colours (`--mega-*`). Mouse only, off for reduced
+  motion, and it stops painting once everything has settled.
+
 ## Motion and performance
 
 - Curtain: 1.3 s per word, `linear()` spring easing in CSS

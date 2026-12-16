@@ -318,3 +318,84 @@ test('inner heroes carry their own line art in the light themes', async ({
     ),
   ).toBe('none');
 });
+
+test('the closing panel stands clear of the footer on the light themes', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/company/');
+  const gap = () =>
+    page.evaluate(() => {
+      const panel = document.querySelector('#start-a-conversation')!;
+      const footer = document.querySelector('.site-footer')!;
+      const space =
+        footer.getBoundingClientRect().top -
+        panel.getBoundingClientRect().bottom;
+      return Math.abs(Math.round(space));
+    });
+  for (const theme of ['corporate', 'clean']) {
+    await page.evaluate((id) => {
+      document.documentElement.dataset.theme = id;
+    }, theme);
+    expect(await gap()).toBeGreaterThanOrEqual(50);
+  }
+  // Midnight's page and footer are one night, so the panel closes the page.
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = 'midnight';
+  });
+  expect(await gap()).toBe(0);
+});
+
+test('the footer wordmark lights up under the mouse and settles after it', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The light follows a mouse.');
+  test.slow();
+  await page.goto('/company/');
+  const word = page.locator('.footer-mega-word');
+  const letters = page.locator('.footer-mega-letter');
+  await expect(letters).toHaveText(Array.from('lakshya'));
+  const lift = (index: number) =>
+    letters
+      .nth(index)
+      .evaluate((node) => Number(node.style.getPropertyValue('--lift')));
+
+  const toFooter = () =>
+    expect(async () => {
+      await page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight),
+      );
+      await expect(word).toBeInViewport({ ratio: 0.9, timeout: 500 });
+    }).toPass();
+  await toFooter();
+  // Over the "h": it rises, the far letter does not.
+  await expect(async () => {
+    const box = (await letters.nth(4).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {
+      steps: 4,
+    });
+    await page.mouse.move(box.x + box.width / 2 + 3, box.y + box.height / 2);
+    await expect.poll(() => lift(4), { timeout: 2000 }).toBeGreaterThan(0.8);
+  }).toPass();
+  await expect(word).toHaveAttribute('data-lit', '');
+  expect(await lift(0)).toBe(0);
+
+  // The mouse leaves the footer: the light goes out and nothing is left on.
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.mouse.move(300, 300, { steps: 4 });
+    // Smooth scrolling can carry the page back, so be sure it has left.
+    await expect(word).not.toBeInViewport({ timeout: 500 });
+    await expect(word).not.toHaveAttribute('data-lit', '', { timeout: 3000 });
+  }).toPass();
+  expect(await lift(4)).toBe(0);
+
+  // Reduced motion leaves the wordmark still.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await toFooter();
+  const box = (await letters.nth(2).boundingBox())!;
+  await page.mouse.move(box.x + 10, box.y + box.height / 2, { steps: 4 });
+  await page.waitForTimeout(300);
+  await expect(word).not.toHaveAttribute('data-lit', '');
+});

@@ -319,6 +319,12 @@
   height: 100%;
 }
 
+/* On the light themes the panel needs paper below it as well as above, or it
+   runs into the solid footer. Midnight's page and footer are one night. */
+:global(:root:not([data-theme='midnight'])) .band {
+  margin-bottom: clamp(52px, 5.4vw, 78px);
+}
+
 /* ── Midnight theme ───────────────────────────────────────────────────── */
 :global([data-theme='midnight']) .band {
   border-color: #ffffff1f;
