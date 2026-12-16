@@ -3080,6 +3080,10 @@ html.lenis.lenis-smooth {
   color: transparent;
   translate: 0 calc(var(--lift, 0) * -0.045em);
 }
+/* While lit, each letter is its own layer, so only lit ones repaint. */
+.footer-mega-word[data-lit] .footer-mega-letter {
+  will-change: translate;
+}
 /* The font's own kerning for "ks" and "ya", which separate letters lose. */
 .footer-mega-letter:nth-child(4) {
   --kern: -0.01em;
@@ -3201,9 +3205,21 @@ p {
 /* Silk threads (components/silk-lines.tsx). */
 .silk {
   fill: none;
-  stroke: currentColor;
   stroke-width: 0.8;
-  vector-effect: non-scaling-stroke;
+}
+.silk-bundle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 33.3334%;
+  height: 100%;
+  overflow: visible;
+  /* Keep the painted threads while the hero scales on scroll. */
+  will-change: transform;
+}
+.silk-right {
+  right: 0;
+  left: auto;
 }
 .silk path {
   stroke-dasharray: 1;
@@ -3216,8 +3232,6 @@ p {
   }
   .silk-bundle {
     animation: silk-sway 9s ease-in-out infinite alternate;
-    transform-box: fill-box;
-    transform-origin: center;
   }
   .silk-right {
     animation-delay: -4.5s;

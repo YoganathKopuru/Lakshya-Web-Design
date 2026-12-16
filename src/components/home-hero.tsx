@@ -24,7 +24,7 @@ export function HomeHero() {
       </div>
       <div className={styles.backdrop} aria-hidden="true" data-hero-media>
         <HalftoneField className={styles.dots} />
-        <SilkLines className={styles.silk} />
+        <SilkLines className={styles.silk} fade="ends" />
       </div>
       <div className={`wrap ${styles.content}`} data-hero-content>
         <p className={styles.badge}>

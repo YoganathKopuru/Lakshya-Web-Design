@@ -20,7 +20,7 @@ export function ClosingContact() {
       data-reveal
     >
       <div className={styles.silk} aria-hidden="true">
-        <SilkLines sides={['right']} />
+        <SilkLines sides={['right']} fade="left" />
       </div>
       <div className={styles.ambient} aria-hidden="true">
         <svg viewBox="0 0 900 420" fill="none">

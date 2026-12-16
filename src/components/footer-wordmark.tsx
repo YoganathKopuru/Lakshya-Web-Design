@@ -4,8 +4,10 @@ import { useEffect, useRef } from 'react';
 
 const LETTERS = Array.from('lakshya');
 
-/** How far the pointer reaches, as fractions of the letters' font size. */
+/** How far the pointer lifts letters, and how far its widest light shines,
+    as fractions of the letters' font size (the light: see globals.css). */
 const REACH = 0.95;
+const SHINE = 1.05;
 
 /**
  * The footer's large signature, answering the pointer the way the page
@@ -14,7 +16,8 @@ const REACH = 0.95;
  * Colours come from each theme (globals.css, theme-*.css).
  *
  * Mouse only, and off for reduced motion. It paints only while something
- * is still moving, so a resting footer costs nothing. The scroll rise
+ * is still moving, and only the letters a light touches, so a resting
+ * footer costs nothing and a moving one stays light. The scroll rise
  * (start-scroll-motion.ts) owns the outer span's transform; this only sets
  * custom properties on the letters inside it.
  */
@@ -66,15 +69,23 @@ export function FooterWordmark() {
       const settled =
         target - glow < 0.004 && Math.hypot(x - trail.x, y - trail.y) < 0.5;
 
-      const reach = parseFloat(getComputedStyle(element).fontSize) * REACH;
+      const size = parseFloat(getComputedStyle(element).fontSize);
+      const reach = size * REACH;
+      const shine = size * SHINE * glow;
       const spots = letters.map((letter) => ({
         left: letter.offsetLeft,
         top: letter.offsetTop,
+        right: letter.offsetLeft + letter.offsetWidth,
         middle: letter.offsetLeft + letter.offsetWidth / 2,
         centre: letter.offsetTop + letter.offsetHeight / 2,
       }));
       letters.forEach((letter, index) => {
-        const { left, top, middle, centre } = spots[index];
+        const { left, top, right, middle, centre } = spots[index];
+        const away = (point: number) => Math.max(left - point, point - right);
+        if (away(lead.x) > Math.max(reach, shine) && away(trail.x) > shine) {
+          if (letter.style.length) letter.removeAttribute('style');
+          return;
+        }
         const near = Math.max(
           0,
           1 - Math.hypot(lead.x - middle, (lead.y - centre) * 0.8) / reach,

@@ -28,8 +28,12 @@ const SPECTRA: Record<ThemeId, [string, string, string]> = {
  * its radius changes: dots swell toward the lower half and the edges, stay
  * quiet behind the headline, and a slow ripple rises from the console below.
  * The pointer lifts the dots around it. One path and one fill per frame,
- * capped at 40 fps, paused offscreen or in a hidden tab, drawn once (static)
+ * capped at 30 fps, paused offscreen or in a hidden tab, drawn once (static)
  * for reduced motion.
+ *
+ * Thousands of dots are the hero's dearest paint on integrated graphics, so
+ * a frame redraws only the rows on screen, and the ripple holds still while
+ * the page scrolls: the browser then just slides the finished picture.
  */
 export function HalftoneField({ className }: { className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -46,6 +50,8 @@ export function HalftoneField({ className }: { className?: string }) {
     let gap = 11;
     let frame = 0;
     let last = 0;
+    let clock = 0;
+    let scrolledAt = -Infinity;
     let visible = true;
 
     const smooth = (a: number, b: number, v: number) => {
@@ -83,9 +89,12 @@ export function HalftoneField({ className }: { className?: string }) {
       return spectrum;
     };
 
-    const draw = (time: number) => {
+    /** Draws the rows between two heights; the others keep their dots. */
+    const draw = (time: number, from = 0, to = height) => {
       const t = time / 1000;
-      context.clearRect(0, 0, width, height);
+      const first = Math.max(0, Math.floor(from / gap)) * gap;
+      const end = Math.min(height, Math.ceil(to / gap) * gap);
+      context.clearRect(0, first, width, end - first);
       context.fillStyle = paint();
       context.beginPath();
       const maxRadius = gap * 0.34;
@@ -96,7 +105,7 @@ export function HalftoneField({ className }: { className?: string }) {
       const night = currentTheme() === 'midnight';
       const fadeFrom = night ? 0.66 : 0.8;
       const fadeTo = night ? 0.99 : 0.97;
-      for (let y = gap / 2; y < height; y += gap) {
+      for (let y = first + gap / 2; y < end; y += gap) {
         const ny = y / height;
         // Rise through the middle, fade out towards the bottom edge.
         const band =
@@ -127,19 +136,30 @@ export function HalftoneField({ className }: { className?: string }) {
       context.fill();
     };
 
-    // Frame budget: 40 fps normally; a device that needs more than ~12 ms to
+    // Frame budget: 30 fps normally; a device that needs more than ~12 ms to
     // draw a frame drops to ~15 fps so the screen never crowds out the page.
-    let interval = 25;
+    // The graphics chip's share does not show in that time, so the page's own
+    // pace is watched too: if it cannot hold ~50 fps, the dots ease to 20.
+    let interval = 32;
+    let pace = 16;
+    let beat = 0;
     let cost = 0;
     const tick = (time: number) => {
       frame = requestAnimationFrame(tick);
+      if (beat) pace = pace * 0.97 + Math.min(time - beat, 100) * 0.03;
+      beat = time;
+      if (pace > 20) interval = Math.max(interval, 49);
       if (time - last < interval) return;
+      if (time - scrolledAt < 160) return;
+      // The ripple's own clock, so it carries on from where it was held.
+      clock += Math.min(time - last, 100);
       last = time;
       // The swell around the pointer eases away after it leaves.
       if (!pointer.active)
         pointer.strength = Math.max(0, pointer.strength - 0.05);
       const began = performance.now();
-      draw(time);
+      const top = element.getBoundingClientRect().top;
+      draw(clock, -top - gap, innerHeight - top + gap);
       const spent = performance.now() - began;
       cost = cost ? cost * 0.85 + spent * 0.15 : spent;
       if (cost > 12) interval = 66;
@@ -150,11 +170,15 @@ export function HalftoneField({ className }: { className?: string }) {
 
     const start = () => {
       cancelAnimationFrame(frame);
+      beat = 0;
       if (calm()) {
         draw(2600);
         return;
       }
       if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+    };
+    const scrolled = () => {
+      scrolledAt = performance.now();
     };
 
     const host = element.parentElement ?? element;
@@ -172,7 +196,7 @@ export function HalftoneField({ className }: { className?: string }) {
 
     const sizeObserver = new ResizeObserver(() => {
       resize();
-      if (calm()) draw(2600);
+      draw(calm() ? 2600 : clock);
     });
     const viewObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -188,12 +212,14 @@ export function HalftoneField({ className }: { className?: string }) {
     document.addEventListener('visibilitychange', start);
     still.addEventListener('change', start);
     const stopTheme = observeTheme(() => {
-      if (calm()) draw(2600);
+      draw(calm() ? 2600 : clock);
     });
+    window.addEventListener('scroll', scrolled, { passive: true });
     window.addEventListener(LITE_EVENT, start);
     start();
 
     return () => {
+      window.removeEventListener('scroll', scrolled);
       window.removeEventListener(LITE_EVENT, start);
       stopTheme();
       cancelAnimationFrame(frame);

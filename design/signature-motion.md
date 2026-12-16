@@ -110,6 +110,21 @@ type set with confidence.
 - Everything decorative is `aria-hidden`; content and tab order are
   unchanged.
 
+### The hero on integrated graphics (2026-12-16)
+
+Measured in full-screen Chrome on an Intel UHD 620 laptop, as frames shown
+per second: at rest 19 to 59, moving the mouse 19 to 60, scrolling 17 to 58.
+What made the difference, and should be kept:
+
+- Silk threads: each bundle is its own `<svg>` that sways as a whole, with
+  its fade painted into the strokes. Animating groups inside one wide SVG
+  repaints the whole hero on every frame.
+- `--px` / `--py` stop at the layers that use them. Inherited by the threads,
+  they repainted every one on each mouse move.
+- Halftone dots: 30 fps, visible rows only, held still while scrolling, and
+  20 fps where the page cannot keep its pace.
+- Footer wordmark: only the letters a light touches repaint.
+
 ## Tests
 
 `tests/signature.spec.ts` covers the default theme and logo, switching and

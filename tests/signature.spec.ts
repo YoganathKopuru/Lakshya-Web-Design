@@ -46,6 +46,8 @@ test('Corporate is the default and a chosen theme persists', async ({
 test('Corporate opens the company profile and carries through to project stories', async ({
   page,
 }) => {
+  // Two full pages, painted without a GPU at a phone's 3x density on CI.
+  test.slow();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
@@ -398,4 +400,29 @@ test('the footer wordmark lights up under the mouse and settles after it', async
   await page.mouse.move(box.x + 10, box.y + box.height / 2, { steps: 4 });
   await page.waitForTimeout(300);
   await expect(word).not.toHaveAttribute('data-lit', '');
+});
+
+test('the hero moves its silk threads without redrawing them', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The depth drift follows a mouse.');
+  await page.goto('/');
+  const hero = page.locator('[data-hero]');
+  const bundles = hero.locator('.silk-bundle');
+  await expect(bundles).toHaveCount(2);
+  const pointer = (locator: typeof hero) =>
+    locator.evaluate((node) =>
+      Number(getComputedStyle(node).getPropertyValue('--px')),
+    );
+  await expect(async () => {
+    await page.mouse.move(200, 300);
+    await page.mouse.move(260, 320);
+    expect(await pointer(hero)).toBeLessThan(-0.3);
+  }).toPass();
+  // The layer drifts with the pointer; the threads inside must not inherit
+  // its position, or every mouse move repaints them all.
+  expect(await pointer(hero.locator('.silk'))).toBeLessThan(-0.3);
+  expect(await pointer(bundles.first())).toBe(0);
+  expect(await pointer(bundles.first().locator('path').first())).toBe(0);
 });
