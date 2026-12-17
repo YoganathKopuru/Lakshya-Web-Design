@@ -1,5 +1,6 @@
 /**
- * Colour themes. "Midnight" is the signature blend (deep night, the logo's
+ * Colour themes. "Corporate" is what a new visitor sees: the company profile
+ * deck's blues and teal. "Midnight" is the signature blend (deep night, the logo's
  * indigo-to-teal spectrum as light); "Clean" is the light Kelder layout in
  * its original colours, with the same motion and hero art in its own
  * palette. The choice lives on <html data-theme> so CSS can scope every
@@ -18,11 +19,18 @@ export const themes = [
     hint: 'Light paper with navy accents',
     chrome: '#07063a',
   },
+  {
+    id: 'corporate',
+    name: 'Corporate',
+    hint: 'Lakshya blue with teal and ice blue',
+    chrome: '#0b57c9',
+  },
 ] as const;
 
 export type ThemeId = (typeof themes)[number]['id'];
 
-export const defaultTheme: ThemeId = 'midnight';
+/** The first-visit theme. A saved choice always wins over it. */
+export const defaultTheme: ThemeId = 'corporate';
 export const themeStorageKey = 'lakshya-theme';
 
 export function isThemeId(value: unknown): value is ThemeId {

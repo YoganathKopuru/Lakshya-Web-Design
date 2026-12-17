@@ -52,7 +52,7 @@ export function Manifesto() {
               <dd>{services.length} connected</dd>
             </div>
             <div>
-              <dt>Based in</dt>
+              <dt>Headquarters</dt>
               <dd>Hyderabad, India</dd>
             </div>
           </dl>

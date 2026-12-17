@@ -1,5 +1,7 @@
+import { GlobalOffices } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import { ArrowUpRight } from 'lucide-react';
+import { emails } from '@/data/company';
 import { office } from '@/data/content';
 import { EnquiryForm } from '@/components/enquiry-form';
 import { OfficeMap } from '@/components/office-map';
@@ -20,8 +22,8 @@ export default function Contact() {
           </Curtain>
         </h1>
         <p>
-          Share a short outline of your project or staffing need. You can review
-          your enquiry here before sending it through your email app.
+          An idea to explore, a system to improve, or a team to build. We’d like
+          to hear about it.
         </p>
       </section>
       <section className="section wrap">
@@ -32,15 +34,22 @@ export default function Contact() {
             <div data-reveal-part>
               <h3>Business enquiries</h3>
               <p>Tell us about your technology or delivery needs.</p>
-              <a className="text-link" href="mailto:contact@lakshya-soft.com">
-                contact@lakshya-soft.com <ArrowUpRight size={16} />
+              <a className="text-link" href={`mailto:${emails.business}`}>
+                {emails.business} <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <div data-reveal-part>
+              <h3>Partnerships</h3>
+              <p>Explore a partnership with Lakshya in any of our locations.</p>
+              <a className="text-link" href={`mailto:${emails.partners}`}>
+                {emails.partners} <ArrowUpRight size={16} />
               </a>
             </div>
             <div data-reveal-part>
               <h3>Careers & recruitment</h3>
               <p>Explore opportunities or get in touch with HR.</p>
-              <a className="text-link" href="mailto:hr@lakshya-soft.com">
-                hr@lakshya-soft.com <ArrowUpRight size={16} />
+              <a className="text-link" href={`mailto:${emails.careers}`}>
+                {emails.careers} <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
@@ -54,12 +63,14 @@ export default function Contact() {
           <div className="map-info" data-reveal-part>
             <div>
               <h2 id="office-heading">Find us in Madhapur.</h2>
-              <p>{office.building}</p>
               <p>{office.address}</p>
+              <a className="text-link" href="#offices">
+                See all global offices <ArrowUpRight size={16} />
+              </a>
             </div>
             <a
               className="button button-dark"
-              href={office.maps}
+              href={office.directions}
               target="_blank"
               rel="noreferrer"
             >
@@ -68,18 +79,19 @@ export default function Contact() {
           </div>
           <div data-reveal-part>
             <OfficeMap
-              title="Google Maps location of Lakshya’s Madhapur office"
-              src={`https://maps.google.com/maps?q=${office.coordinates.latitude}%2C${office.coordinates.longitude}&z=17&output=embed`}
+              title="Google Maps location of Lakshya’s Hyderabad headquarters"
+              src={office.embed}
             />
           </div>
         </section>
       </section>
+      <GlobalOffices />
     </main>
   );
 }
 
 export const metadata = pageMetadata(
   'Contact us',
-  'Discuss your project with Lakshya Software Technologies or find our Hyderabad office and business enquiry details.',
+  'Discuss your project with Lakshya Software Technologies. Find our Hyderabad headquarters and offices in the UAE, UK, USA and Singapore.',
   '/contact/',
 );

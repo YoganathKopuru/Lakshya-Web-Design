@@ -1,3 +1,4 @@
+import { Workforce } from '@/components/company-profile';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/site-metadata';
@@ -8,7 +9,7 @@ import { HeroArt } from '@/components/hero-art';
 import { HeroAurora } from '@/components/hero-aurora';
 export const metadata = pageMetadata(
   'Why Lakshya',
-  'Find your starting point with Lakshya: technology, careers and collaboration.',
+  'Why organizations choose Lakshya: technology capability, scalable talent delivery, SPOC-led engagement and flexible workforce models.',
   '/why-lakshya/',
 );
 const audiences = [
@@ -56,9 +57,8 @@ export default function WhyLakshya() {
           </Curtain>
         </h1>
         <p>
-          Choose the conversation that fits your situation, whether you’re
-          planning a project, looking for technical capacity, or exploring a
-          career.
+          Technology is only the beginning. Find the people, capabilities and
+          conversation that move your next chapter forward.
         </p>
       </section>
       <section
@@ -86,6 +86,7 @@ export default function WhyLakshya() {
           ))}
         </ul>
       </section>
+      <Workforce />
       <PeopleStory variant="why" />
       <ContactBand />
     </main>

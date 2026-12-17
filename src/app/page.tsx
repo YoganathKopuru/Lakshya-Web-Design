@@ -1,3 +1,4 @@
+import { ProfileIndex } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import { HomeHero } from '@/components/home-hero';
 import { HeroFilm } from '@/components/hero-film';
@@ -15,6 +16,7 @@ export default function Home() {
     <main id="main">
       <HomeHero />
       <HeroFilm />
+      <ProfileIndex />
       <Manifesto />
       <section className="section wrap" id="expertise">
         <div className="section-head" data-reveal>
@@ -23,14 +25,15 @@ export default function Home() {
               01 — OUR EXPERTISE
             </span>
             <h2 data-reveal-part>
-              Start with the part
+              Big-picture thinking.
               <br />
-              <span className="muted">that needs attention.</span>
+              <span className="muted">Deep technical expertise.</span>
             </h2>
           </div>
           <p data-reveal-part>
-            Explore eight disciplines spanning silicon, software, operations,
-            and technical teams.
+            One technology partner. A connected range of capabilities.
+            <br />
+            Built around where you are—and where you want to go.
           </p>
         </div>
         <ServicePlacards />
@@ -47,6 +50,6 @@ export default function Home() {
 
 export const metadata = pageMetadata(
   'Lakshya | Technology, with purpose.',
-  'Explore AI, software engineering, enterprise platforms and technology services from Lakshya Software Technologies in Hyderabad.',
+  'A global technology, consulting and workforce solutions partner. Explore data, AI, software, cloud and engineering services from Lakshya Software Technologies.',
   '/',
 );

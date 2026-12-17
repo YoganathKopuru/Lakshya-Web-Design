@@ -1,14 +1,22 @@
 import { expect, test } from '@playwright/test';
 
-test('Midnight is the default and a chosen theme persists', async ({
+test('Corporate is the default and a chosen theme persists', async ({
   page,
 }) => {
   // Two full page loads plus a theme transition: allow for slow CI hosts.
   test.slow();
   await page.goto('/');
   const root = page.locator('html');
-  await expect(root).toHaveAttribute('data-theme', 'midnight');
+  await expect(root).toHaveAttribute('data-theme', 'corporate');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    'content',
+    '#0b57c9',
+  );
   // Each theme shows its own logo artwork, exactly one at a time.
+  await expect(page.locator('.brand-logo-clean')).toBeVisible();
+  await expect(page.locator('.brand-logo-midnight')).toBeHidden();
+  await page.getByRole('radio', { name: 'Midnight theme' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'midnight');
   await expect(page.locator('.brand-logo-midnight')).toBeVisible();
   await expect(page.locator('.brand-logo-midnight')).toHaveAttribute(
     'src',
@@ -33,6 +41,31 @@ test('Midnight is the default and a chosen theme persists', async ({
   await expect(
     themes.getByRole('radio', { name: 'Midnight theme' }),
   ).toBeFocused();
+});
+
+test('Corporate opens the company profile and carries through to project stories', async ({
+  page,
+}) => {
+  // Two full pages, painted without a GPU at a phone's 3x density on CI.
+  test.slow();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+    'Technology & Digital Transformation',
+  );
+  await page.getByRole('link', { name: 'Explore company profile' }).click();
+  const index = page.getByRole('navigation', { name: 'Company profile' });
+  await expect(index).toBeInViewport();
+  await index.getByRole('link', { name: 'Case studies & clients' }).click();
+  await expect(page.locator('#case-studies')).toBeInViewport();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'corporate');
+  const stories = page.locator('#case-studies details');
+  await expect(stories).toHaveCount(4);
+  // The first story is already open, so the section never reads as a list
+  // of closed titles.
+  await expect(stories.first()).toHaveAttribute('open', '');
+  await stories.last().locator('summary').click();
+  await expect(stories.last().getByText('BUSINESS OUTCOMES')).toBeVisible();
 });
 
 test('back to top returns to the start and hands focus to the logo', async ({
@@ -276,7 +309,7 @@ test('work and industries open with cards drawn from their own content', async (
   }
 });
 
-test('inner heroes carry their own line art in both themes', async ({
+test('inner heroes carry their own line art in the light themes', async ({
   page,
   isMobile,
 }) => {
@@ -297,6 +330,112 @@ test('inner heroes carry their own line art in both themes', async ({
       (element) => getComputedStyle(element, '::before').display,
     ),
   ).toBe('none');
+});
+
+test('the closing panel stands clear of the footer on the light themes', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/company/');
+  const gap = () =>
+    page.evaluate(() => {
+      const panel = document.querySelector('#start-a-conversation')!;
+      const footer = document.querySelector('.site-footer')!;
+      const space =
+        footer.getBoundingClientRect().top -
+        panel.getBoundingClientRect().bottom;
+      return Math.abs(Math.round(space));
+    });
+  for (const theme of ['corporate', 'clean']) {
+    await page.evaluate((id) => {
+      document.documentElement.dataset.theme = id;
+    }, theme);
+    expect(await gap()).toBeGreaterThanOrEqual(50);
+  }
+  // Midnight's page and footer are one night, so the panel closes the page.
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = 'midnight';
+  });
+  expect(await gap()).toBe(0);
+});
+
+test('the footer wordmark lights up under the mouse and settles after it', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The light follows a mouse.');
+  test.slow();
+  await page.goto('/company/');
+  const word = page.locator('.footer-mega-word');
+  const letters = page.locator('.footer-mega-letter');
+  await expect(letters).toHaveText(Array.from('lakshya'));
+  const lift = (index: number) =>
+    letters
+      .nth(index)
+      .evaluate((node) => Number(node.style.getPropertyValue('--lift')));
+
+  const toFooter = () =>
+    expect(async () => {
+      await page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight),
+      );
+      await expect(word).toBeInViewport({ ratio: 0.9, timeout: 500 });
+    }).toPass();
+  await toFooter();
+  // Over the "h": it rises, the far letter does not.
+  await expect(async () => {
+    const box = (await letters.nth(4).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {
+      steps: 4,
+    });
+    await page.mouse.move(box.x + box.width / 2 + 3, box.y + box.height / 2);
+    await expect.poll(() => lift(4), { timeout: 2000 }).toBeGreaterThan(0.8);
+  }).toPass();
+  await expect(word).toHaveAttribute('data-lit', '');
+  expect(await lift(0)).toBe(0);
+
+  // The mouse leaves the footer: the light goes out and nothing is left on.
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.mouse.move(300, 300, { steps: 4 });
+    // Smooth scrolling can carry the page back, so be sure it has left.
+    await expect(word).not.toBeInViewport({ timeout: 500 });
+    await expect(word).not.toHaveAttribute('data-lit', '', { timeout: 3000 });
+  }).toPass();
+  expect(await lift(4)).toBe(0);
+
+  // Reduced motion leaves the wordmark still.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await toFooter();
+  const box = (await letters.nth(2).boundingBox())!;
+  await page.mouse.move(box.x + 10, box.y + box.height / 2, { steps: 4 });
+  await page.waitForTimeout(300);
+  await expect(word).not.toHaveAttribute('data-lit', '');
+});
+
+test('the hero moves its silk threads without redrawing them', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The depth drift follows a mouse.');
+  await page.goto('/');
+  const hero = page.locator('[data-hero]');
+  const bundles = hero.locator('.silk-bundle');
+  await expect(bundles).toHaveCount(2);
+  const pointer = (locator: typeof hero) =>
+    locator.evaluate((node) =>
+      Number(getComputedStyle(node).getPropertyValue('--px')),
+    );
+  await expect(async () => {
+    await page.mouse.move(200, 300);
+    await page.mouse.move(260, 320);
+    expect(await pointer(hero)).toBeLessThan(-0.3);
+  }).toPass();
+  // The layer drifts with the pointer; the threads inside must not inherit
+  // its position, or every mouse move repaints them all.
+  expect(await pointer(hero.locator('.silk'))).toBeLessThan(-0.3);
+  expect(await pointer(bundles.first())).toBe(0);
+  expect(await pointer(bundles.first().locator('path').first())).toBe(0);
 });
 
 test('tall screens get the film composed for them', async ({

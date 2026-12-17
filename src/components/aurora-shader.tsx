@@ -135,6 +135,10 @@ const BANDS: Record<
     hero: [0.08, 0.42, 0.6, 0.9],
     card: [0.08, 0.42, 0.6, 0.9],
   },
+  corporate: {
+    hero: [0, 0.18, 0.42, 0.63],
+    card: [0.08, 0.42, 0.6, 0.9],
+  },
   clean: {
     hero: [0, 0.1, 0.45, 0.62],
     card: [0.08, 0.42, 0.6, 0.9],
@@ -233,7 +237,7 @@ export function AuroraShader({
     const measure = () => {
       measured = performance.now();
       for (let slot = 0; slot < 4; slot++) clear.set(NOWHERE, slot * 4);
-      if (currentTheme() === 'clean' && keepClear && section) {
+      if (currentTheme() !== 'midnight' && keepClear && section) {
         const box = element.getBoundingClientRect();
         Array.from(section.querySelectorAll(keepClear))
           .slice(0, 4)
@@ -258,7 +262,7 @@ export function AuroraShader({
     const look = () => {
       const theme = currentTheme();
       const band = BANDS[theme][place];
-      gl.uniform1f(uClean, theme === 'clean' ? 1 : 0);
+      gl.uniform1f(uClean, theme === 'midnight' ? 0 : 1);
       gl.uniform4f(uBand, band[0], band[1], band[2], band[3]);
       measure();
     };

@@ -193,3 +193,31 @@
     8px 10px 0 #1fbf9f80,
     0 24px 48px #00000080;
 }
+
+/* ── Corporate theme ──────────────────────────────────────────────────── */
+:global([data-theme='corporate']) .card {
+  background: #063e97;
+}
+:global([data-theme='corporate']) .card:nth-child(2) {
+  background: #0749b0;
+}
+:global([data-theme='corporate']) .card:nth-child(3) {
+  background: #00706c;
+}
+:global([data-theme='corporate']) .kicker {
+  color: #d3f5ee;
+}
+:global([data-theme='corporate']) .desk {
+  background-color: #dbe8fc;
+}
+:global([data-theme='corporate']) .record {
+  border-top-color: var(--accent);
+  background: white;
+  box-shadow:
+    5px 6px 0 #eef4fe,
+    8px 10px 0 #7fa9ea,
+    0 14px 32px #063e9726;
+}
+:global([data-theme='corporate']) .recordHead {
+  color: var(--teal);
+}

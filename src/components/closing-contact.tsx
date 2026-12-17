@@ -20,7 +20,7 @@ export function ClosingContact() {
       data-reveal
     >
       <div className={styles.silk} aria-hidden="true">
-        <SilkLines sides={['right']} />
+        <SilkLines sides={['right']} fade="left" />
       </div>
       <div className={styles.ambient} aria-hidden="true">
         <svg viewBox="0 0 900 420" fill="none">
@@ -35,13 +35,13 @@ export function ClosingContact() {
         <div className={styles.copy} data-reveal-part>
           <span className={styles.eyebrow}>YOUR NEXT CHAPTER</span>
           <h2>
-            Where is work
+            Have a challenge?
             <br />
-            getting stuck?
+            Let’s build what’s next.
           </h2>
           <p>
-            Tell us what happens today and what you’d like your team to do
-            differently.
+            An idea to explore. A system to improve.
+            <br />A conversation is a good place to start.
           </p>
         </div>
         <div className={styles.action} data-reveal-part>
@@ -51,7 +51,10 @@ export function ClosingContact() {
               <ArrowUpRight size={25} />
             </span>
           </Link>
-          <a href="mailto:contact@lakshya-soft.com" className={styles.email}>
+          <a
+            href="mailto:contact@lakshya-soft.com"
+            className={`${styles.email} closing-email`}
+          >
             <Mail size={13} />
             contact@lakshya-soft.com
           </a>

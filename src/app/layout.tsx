@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './theme-midnight.css';
 import './signature.css';
+import './theme-corporate.css';
 import { siteUrl, allowIndexing } from '@/lib/site-metadata';
 import { defaultTheme, themeInitScript, themes } from '@/lib/theme';
 import { Header, Footer } from '@/components/chrome';
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | Lakshya',
   },
   description:
-    'Lakshya Software Technologies. Explore AI, software engineering, enterprise platforms, cloud and engineering services. Based in Hyderabad, India.',
+    'Lakshya Software Technologies is a global technology, consulting and workforce solutions partner, headquartered in Hyderabad, India.',
 };
 
 export const viewport: Viewport = {

@@ -223,6 +223,11 @@
     linear-gradient(180deg, #07063a 0%, #0f0c59 55%, #14207e 100%);
   box-shadow: 0 40px 80px -40px #07063acc;
 }
+:global([data-theme='corporate']) .snapshot {
+  background:
+    radial-gradient(70% 60% at 50% 105%, #00a99d80, transparent 70%),
+    linear-gradient(165deg, var(--night), var(--blue));
+}
 .field {
   position: absolute;
   inset: 0;
@@ -484,4 +489,8 @@
 }
 :global([data-theme='midnight']) .snapshot {
   border: 1px solid var(--line);
+}
+
+:global([data-theme='corporate']) .metrics [data-metric-label] {
+  color: white;
 }

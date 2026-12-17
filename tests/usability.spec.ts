@@ -59,7 +59,7 @@ test('client logos remain browsable without playback controls', async ({
   const names = wall.getByRole('img');
   await expect(names.last()).toHaveAttribute(
     'src',
-    '/images/clients/white/synopsys.png',
+    '/images/profile/epragati.webp',
   );
   expect(
     await names.evaluateAll((images) =>
@@ -68,7 +68,7 @@ test('client logos remain browsable without playback controls', async ({
           image instanceof HTMLImageElement &&
           image.complete &&
           image.naturalWidth > 0 &&
-          image.src.endsWith('.png'),
+          image.src.endsWith('.webp'),
       ),
     ),
   ).toBe(true);
@@ -87,7 +87,7 @@ test('client logos remain browsable without playback controls', async ({
     await wall.hover();
     await expect(track).toHaveCSS('animation-play-state', 'paused');
     await page
-      .getByRole('link', { name: /explore our quality framework/i })
+      .getByRole('link', { name: /read what our clients say/i })
       .focus();
     await page.keyboard.press('Shift+Tab');
     await expect(wall).toBeFocused();

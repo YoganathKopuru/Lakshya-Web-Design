@@ -36,8 +36,8 @@ test('AI placards connect enterprise knowledge to a reviewed support response', 
 
 test('hero draws its halftone screen behind the headline', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Software, AI & engineering.',
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+    'Technology & Digital Transformation',
   );
   const canvas = page.locator('[data-hero-media] canvas');
   await expect(canvas).toHaveAttribute('aria-hidden', 'true');
@@ -47,7 +47,7 @@ test('hero draws its halftone screen behind the headline', async ({ page }) => {
   await expect(page.locator('[data-hero] video')).toHaveCount(0);
 });
 
-test('the hero offers a project action and a route to the work', async ({
+test('the hero offers a project action and the company profile', async ({
   page,
 }) => {
   await page.goto('/');
@@ -59,8 +59,17 @@ test('the hero offers a project action and a route to the work', async ({
     hero.getByRole('link', { name: 'Discuss your project' }),
   ).toHaveAttribute('href', '/contact/');
   await expect(
-    hero.getByRole('link', { name: 'Explore our work' }),
-  ).toHaveAttribute('href', '/work/');
+    hero.getByRole('link', { name: 'Explore company profile' }),
+  ).toHaveAttribute('href', '#profile');
+  // The other themes keep their own headline and lead to the services.
+  await page.getByRole('radio', { name: 'Midnight theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'midnight');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+    'Software, AI & engineering.',
+  );
+  await expect(
+    hero.getByRole('link', { name: 'Explore expertise' }),
+  ).toHaveAttribute('href', '/services/');
 });
 
 test('hero console moves the journey focus with each practice tab', async ({

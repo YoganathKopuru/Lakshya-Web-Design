@@ -15,13 +15,6 @@
   width: 100%;
   height: 100%;
 }
-.intro {
-  max-width: 52ch;
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -255,6 +248,45 @@
 .card:focus-visible :global(.health-bars) i:nth-child(2n) {
   animation-delay: 0.4s;
 }
+.cases {
+  margin-top: 30px;
+  padding: clamp(22px, 2.4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.cases h3 {
+  font-size: clamp(19px, 1.65vw, 24px);
+}
+.cases ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 60px);
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.cases a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 16px;
+  height: 100%;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cases a > span {
+  grid-column: 1 / -1;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 600;
+}
+.cases a:hover {
+  color: var(--teal);
+}
 @keyframes sweep {
   to {
     transform: translateX(110%);
@@ -337,6 +369,9 @@
   .grid {
     grid-template-columns: 1fr;
     gap: 26px;
+  }
+  .cases ol {
+    grid-template-columns: 1fr;
   }
   .visual {
     height: 250px;

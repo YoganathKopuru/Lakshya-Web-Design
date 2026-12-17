@@ -18,6 +18,58 @@
     var(--paper) 96%
   );
 }
+.hero .corporate,
+:global([data-theme='corporate']) .standard {
+  display: none;
+}
+:global([data-theme='corporate']) .corporate {
+  display: inline-flex;
+  flex-direction: column;
+}
+:global([data-theme='corporate']) .hero {
+  background:
+    radial-gradient(circle at 98% 8%, #063e97a6 0 16%, transparent 16.1%),
+    radial-gradient(circle at 0% 38%, #00a99d40 0 12%, transparent 12.1%),
+    linear-gradient(
+      180deg,
+      var(--blue) 0%,
+      var(--blue) 47%,
+      #699de7 66%,
+      var(--paper) 95%
+    );
+}
+:global([data-theme='corporate']) .hero h1 {
+  font-size: clamp(28px, 8.9vw, clamp(58px, 6.7vw, 98px));
+  line-height: 1.04;
+  font-weight: 600;
+}
+:global([data-theme='corporate']) .hero h1 em {
+  color: var(--mint);
+}
+:global([data-theme='corporate']) .hero :is(.badge, .description, .time) {
+  color: white;
+}
+.capabilities {
+  max-width: 860px;
+  margin: 14px auto 0;
+  font-size: 14px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+:global([data-theme='corporate']) .hero .capabilities {
+  color: var(--mint);
+}
+:global([data-theme='corporate']) .primary {
+  color: var(--night);
+  background: white;
+}
+:global([data-theme='corporate']) .secondary {
+  justify-content: center;
+  border-color: #ffffff8c;
+}
+:global([data-theme='corporate']) .secondary:hover {
+  background: #063e97;
+}
 .backdrop {
   position: absolute;
   inset: 0;
@@ -36,13 +88,6 @@
   width: 100%;
   height: 100%;
   color: #dfe6ff;
-  mask-image: linear-gradient(
-    180deg,
-    transparent 2%,
-    #000 20%,
-    #000 60%,
-    transparent 82%
-  );
 }
 .content {
   position: relative;
@@ -277,6 +322,17 @@
 }
 .stage {
   translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 6px);
+}
+/* The pointer's position stops at the layers that use it. Inherited further,
+   every mouse move restyled their contents and repainted each silk thread,
+   which held integrated graphics near 20 fps. */
+.silk > *,
+.content > *,
+.stage > * {
+  --px: 0;
+  --py: 0;
+  --hx: 0px;
+  --hy: 0px;
 }
 
 /* A live aurora (aurora-shader.tsx) drifts through each theme's sky:

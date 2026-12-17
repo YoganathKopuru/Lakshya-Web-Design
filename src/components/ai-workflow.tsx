@@ -61,14 +61,14 @@ export function AiWorkflow() {
           <div>
             <span className={styles.kicker}>AI &amp; data engineering</span>
             <h2 id="workflow-title">
-              Where could AI help
+              Make AI part of
               <br />
-              your team today?
+              your everyday.
             </h2>
           </div>
           <p>
-            Start with one recurring task, the information it depends on, and
-            the person who reviews the result.
+            See how enterprise search, document processing and assisted
+            workflows can work together on one example support request.
           </p>
         </header>
         <ol className={styles.deck}>

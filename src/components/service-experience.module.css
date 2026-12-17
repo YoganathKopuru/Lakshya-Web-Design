@@ -61,7 +61,7 @@
   font-family: monospace;
   font-size: 6px;
   letter-spacing: 1px;
-  color: #72978f;
+  color: #a6c9c1;
 }
 .diagram {
   display: block;
@@ -724,4 +724,17 @@
   .playButton:hover {
     transform: none;
   }
+}
+
+/* ── Corporate theme ──────────────────────────────────────────────────── */
+:global([data-theme='corporate']) .panel {
+  border-color: #0b57c9;
+  background: linear-gradient(145deg, #042a66, #063e97 62%, #00655f);
+}
+:global([data-theme='corporate']) .header,
+:global([data-theme='corporate']) .header > span:last-child {
+  color: #c3d9f7;
+}
+:global([data-theme='corporate']) .coordinate {
+  color: #dcebfc;
 }

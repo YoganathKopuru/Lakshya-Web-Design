@@ -116,14 +116,18 @@
 .brand .brand-logo-clean {
   display: none;
 }
-:root[data-theme='clean'] .brand .brand-logo-clean {
+:root:is([data-theme='clean'], [data-theme='corporate'])
+  .brand
+  .brand-logo-clean {
   display: block;
 }
-:root[data-theme='clean'] .brand .brand-logo-midnight {
+:root:is([data-theme='clean'], [data-theme='corporate'])
+  .brand
+  .brand-logo-midnight {
   display: none;
 }
 
-/* Theme switcher: two swatches in a pill, a ring slides to the active one. */
+/* The ring slides to the active theme. */
 .theme-switch {
   --swatch: 28px;
   --swatch-gap: 4px;
@@ -206,6 +210,10 @@
   transition:
     opacity 0.2s ease,
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-swatch:last-child::after {
+  left: 0;
+  translate: -6px 0;
 }
 .theme-swatch:hover::after,
 .theme-swatch:focus-visible::after {
@@ -303,12 +311,15 @@
    A dot on the pointer and a ring on a spring. These rules replace the
    earlier follower ring in globals.css. */
 :root {
+  /* Nodes on the hero line art take the colour of the card behind them. */
+  --art-node: var(--navy);
   --cursor-ring: #1f9c86;
   --cursor-fill: #40d6b61f;
   --cursor-pill: #c9efdb;
   --cursor-pill-ink: #07063a;
 }
 :root[data-theme='midnight'] {
+  --art-node: #05060f;
   --cursor-ring: #46d3b3;
   --cursor-fill: #46d3b31a;
 }
@@ -437,7 +448,7 @@ html[data-cursor-ready]
 /* Clean: the page's light wash belongs behind the page head, but inside a
    card (which is its own layer) it would paint over the card's indigo sky
    and leave white text on a pale card. The card keeps its own sky. */
-:root[data-theme='clean'] .story-hero::before {
+:root:not([data-theme='midnight']) .story-hero::before {
   display: none;
 }
 .hero-aurora {

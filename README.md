@@ -2,6 +2,10 @@
 
 Responsive company website built with Next.js 15, React 19 and TypeScript. The project is a static export, deployed on Vercel (migrating from ChatGPT Sites; see `design/hosting-migration.md`).
 
+## Handover (start here)
+
+Full handover set in [`docs/handover/`](docs/handover/README.md): the two design versions and how to run them side by side, a page walkthrough, design and motion, architecture, the Instruments film pipeline, content and claims, testing/release/rollback, and a KT guide. Branches: `design/instruments-film` (latest) and `design/signature-motion` (earlier). `main` is production; do not merge to it without owner approval.
+
 ## Start on another laptop
 
 Install **Node.js 24.22.1 (see `.nvmrc`)** and **pnpm 11.25.0**, then clone and run:
@@ -50,7 +54,7 @@ To contribute from a second machine, sign into GitHub with an account that has w
 - The contact form prepares an email draft for the visitor to review and send. It does not submit data to a server.
 - Employee review excerpts and the Glassdoor rating are a dated, manually maintained snapshot. Provenance is in `design/glassdoor-source-notes.md`.
 - Interactive illustrations are explanatory concepts, not live system data or performance claims.
-- Two colour themes, chosen from the switcher in the header and remembered per browser: Midnight (default) and Clean (the earlier light design, unchanged). See `design/signature-motion.md`, which also covers the curtain-up headlines, the magnet-lines field, the manifesto dial and how to roll the work back.
+- Three colour themes, chosen from the switcher in the header and remembered per browser: Corporate (default, the company profile deck's colours), Midnight and Clean. The default is `defaultTheme` in `src/lib/theme.ts`. See `design/signature-motion.md`, which also covers the curtain-up headlines, the magnet-lines field, the manifesto dial and how to roll the work back.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the day-to-day workflow and review checklist. The current architecture review and recommended next steps are in `design/architecture-review-2026-11-23.md`; motion changes are verified as described in `design/motion-verification.md`.
 

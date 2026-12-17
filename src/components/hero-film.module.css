@@ -87,7 +87,8 @@
     #05060f00 86%,
     #05060f80 100%
   );
-  opacity: var(--grow);
+  /* Already there while the frame opens, when the line crosses pale brass. */
+  opacity: calc(0.45 + var(--grow) * 0.55);
 }
 /* The sources, small and out of the way: it keeps a margin on both sides
    when it wraps on a phone, and on a very short window (where it would meet

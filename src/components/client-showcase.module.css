@@ -6,6 +6,9 @@
   color: #f5fbf8;
   overflow: hidden;
 }
+:global([data-theme='corporate']) .section {
+  background: linear-gradient(135deg, var(--night), var(--blue));
+}
 .heading {
   max-width: 900px;
   margin: 0 auto clamp(30px, 5vw, 62px);
@@ -25,12 +28,9 @@
   letter-spacing: -0.045em;
 }
 .heading p {
-  max-width: 58ch;
-  margin: 18px auto 0;
+  margin-top: 16px;
   color: #d0dfe5;
-  font-size: 15px;
-  line-height: 1.7;
-  text-wrap: balance;
+  font-size: 14px;
 }
 .viewport {
   overflow-x: auto;
@@ -62,21 +62,15 @@
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 12px;
 }
 .followup {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4px 24px;
+  gap: 0 32px;
   border-top: 1px solid #b9e8d747;
   margin-top: clamp(28px, 5vw, 56px);
   padding-top: 13px;
-}
-.source {
-  margin: 0;
-  color: #b4c3d6;
-  font-size: 12px;
 }
 .followup a {
   display: inline-flex;

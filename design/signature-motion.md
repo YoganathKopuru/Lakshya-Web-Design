@@ -58,34 +58,26 @@ type set with confidence.
 | Cards on mid-size screens | From 801 to 1111 px a card headline scales from 47 px (its size below 801 px) to 60 px instead of jumping to 60 px, which left only 60 to 170 px beside it. From 761 to 1279 px the line art narrows and fades in from the left; the Work and Industries pieces are also narrowed further and lifted up to 1180 px so they sit beside the headline and above the paragraph. Measured clear of all card text at widths from 761 to 1920 px, apart from one barely visible strand (14 % opacity) on Work at 801 px. Why Lakshya's older converging lines still pass behind part of its text, and were left as they were.                                                                                                                                                                                       |
 | Scroll scenes             | Scenes are measured again once the page's entrance animations settle (at most four seconds), because ScrollTrigger measures through transforms: on a slow machine the console's scene was measured while the console was still rising and stopped just short of flat. `<html data-motion="ready">` now follows that measurement.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
-## Round four: one reading, and clearer paths
+## Homepage film: Instruments (2026-12-17)
 
-From the CEO-presentation review: replace the stock scene, give Work one
-story a buyer can retell, give every service page its own first question and
-destination, and tighten the copy.
+When Signature was merged into `main`, its stock-footage film was replaced by
+**Instruments**, the match-cut film `main` already had: twenty-two public
+domain or CC0 photographs cut on one circle, with its own phone version, its
+caption and its source credit (`match-cut-film/README.md`). Everything else
+on the site is Signature's. The other Instruments work that was on `main`
+(service-page questions, the manufacturing story, its copy) stays on
+`design/instruments-film`.
 
-| Area          | Now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Film          | **One reading**, a twelve-second loop rendered from code. Replaced in round five (below) and removed: it read as computer-generated.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Aperture      | The story starts once the frame widens (`data-opening`) and restarts from its first shot after the film has been fully hidden. The shade is a soft band behind the line and caption.                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Copy          | Homepage sections, the eight service descriptions, the four industry descriptions, the Work, Company, Why Lakshya, Careers and Contact introductions, and every enquiry field. Each form field has a short label with its helper linked as the field's description; the form heading became "Start your enquiry." so it no longer repeats the message label. The client logos keep their provenance line under them.                                                                                                                                                                                 |
-| Service pages | Each has its own first question, a lead destination of its own, and two related services (previously the same three on most pages).                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Link names    | Industry cards and Work rows name the page they open ("Explore enterprise platforms").                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Work story    | "Connecting the manufacturing floor to the business." now leads Work: a redrawn handoff (line → one production entry → stock and planning) with four facts. Only the delivery itself ("an ERP implementation for cable manufacturing operations") comes from published content. The handoff and what an operator can do are marked **Illustrative**, the diagram is labelled as not being a client screen, and no performance figures appear. **Before publishing as a client story, the project team should confirm the actual handoff, systems, what was built and what the operator can now do.** |
+## Footer: room above it, and a wordmark that answers the mouse
 
-## Round five: Instruments, a match-cut film
-
-The rendered film read as computer-generated. It is replaced by **Instruments**
-(`design/match-cut-film/`), cut in the manner of Anthropic's "Keep thinking"
-films (real photographs of people and the things they made, edited fast, no
-CGI), as a chain of match cuts on one circle.
-
-| Area    | Now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Film    | A fast match-cut film (14.5 s, 22 shots, cuts every 0.4–0.6 s in the middle) on one circle at the centre of the frame: Regiomontanus's astrolabe (1462) → a HAER flywheel → a lighthouse Fresnel lens → a 1942 engine mechanic (the camera pulls back to her) → the Smithsonian's Lunar Roving Vehicle wheel → a 1935 Van de Graaff generator → the Advanced Test Reactor in Cherenkov light → a 1955 bubble-chamber photograph → a quantum computer's dilution refrigerator → the Apollo 11 silicon disc → a petri dish → the DNA double helix → Cajal's Purkinje neuron → a Lover's Eye locket → a 14th-century Tibetan mandala → the V-J Day crowd in Times Square → Bingham Canyon mine from orbit → the Sun → the Moon → a black hole → the Earth from Apollo 17 → Hyderabad inside its Outer Ring Road, which cuts back to the astrolabe. The Cabrier dial was removed. 1920 × 1080 and 1080 × 1920 (phones, circles at 80%) cuts, each with its first frame as poster. |
-| Sources | Only public domain or CC0, only from the allowed libraries (The Met, the Smithsonian, the Library of Congress, NASA and Wikimedia Commons); every item, link and licence is in `design/match-cut-film/README.md` and `sources.json`. The film is labelled "Public domain & CC0: The Met · Smithsonian · Library of Congress · NASA · Wikimedia Commons".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Caption | "People have always built instruments to understand their world. We still do."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Grade   | Slightly desaturated, warm highlights, cool shade, filmic curve, every photograph on the site's night (#05060f), a quieter band behind the headline, vignette and fine grain.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+- Clean and Corporate leave 52 to 78 px of paper between the closing panel
+  and the solid footer (`closing-contact.module.css`). Midnight keeps them
+  touching, because its page and footer are the same night.
+- The large "lakshya" answers the mouse as the page heroes do
+  (`footer-wordmark.tsx`): a light glides after the cursor inside the
+  letters, a second one trails it, and the nearest letters rise a little.
+  Each theme sets its own colours (`--mega-*`). Mouse only, off for reduced
+  motion, and it stops painting once everything has settled.
 
 ## Motion and performance
 
@@ -128,6 +120,21 @@ CGI), as a chain of match cuts on one circle.
 - Everything decorative is `aria-hidden`; content and tab order are
   unchanged.
 
+### The hero on integrated graphics (2026-12-16)
+
+Measured in full-screen Chrome on an Intel UHD 620 laptop, as frames shown
+per second: at rest 19 to 59, moving the mouse 19 to 60, scrolling 17 to 58.
+What made the difference, and should be kept:
+
+- Silk threads: each bundle is its own `<svg>` that sways as a whole, with
+  its fade painted into the strokes. Animating groups inside one wide SVG
+  repaints the whole hero on every frame.
+- `--px` / `--py` stop at the layers that use them. Inherited by the threads,
+  they repainted every one on each mouse move.
+- Halftone dots: 30 fps, visible rows only, held still while scrolling, and
+  20 fps where the page cannot keep its pace.
+- Footer wordmark: only the letters a light touches repaint.
+
 ## Tests
 
 `tests/signature.spec.ts` covers the default theme and logo, switching and
@@ -138,12 +145,8 @@ labelled pill, reduced motion), the film staying hidden between the words at
 both ends of its scroll (and its reduced-motion still), content revealing
 again on the way back up, and the inner-hero art in both themes, with
 Clean's cards keeping their own sky, and the
-Work and Industries cards with their own art, and (round four) the film's
-held opening and its tall cut. `tests/buyer-paths.spec.ts` covers each
-service page's own question and destination, the industry links naming
-their page, and the manufacturing story's illustrative labels; the enquiry
-tests follow the new field labels and check each helper is the field's
-description.
+Work and Industries cards with their own art. The existing
+suites are unchanged.
 
 Local result (Windows workstation, all four projects, two workers): 93
 passed, 2 skipped, 1 failed — the existing mobile "metrics count up" test,

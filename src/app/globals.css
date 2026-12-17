@@ -213,6 +213,17 @@ textarea:focus-visible {
 .text-link:hover {
   color: var(--teal);
 }
+/* A taller hit area for small links, without moving anything around them. */
+.text-link,
+.closing-email {
+  position: relative;
+}
+.text-link::after,
+.closing-email::after {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
 .section {
   padding-top: 98px;
   padding-bottom: 98px;
@@ -1085,11 +1096,14 @@ textarea:focus-visible {
 .related-link:hover {
   background: #eff5ef;
 }
-.related-link-lead {
-  align-items: center;
-  border-color: var(--teal);
-  box-shadow: inset 3px 0 0 var(--teal);
-  font-weight: 600;
+.industry-intro {
+  padding-top: clamp(56px, 7vw, 100px);
+}
+.industry-intro h2 {
+  margin-top: 16px;
+}
+.industry-intro + .section {
+  padding-top: 36px;
 }
 .industry-grid {
   display: grid;
@@ -1120,80 +1134,6 @@ textarea:focus-visible {
   gap: 65px;
   align-items: center;
 }
-.work-story,
-.work-row {
-  scroll-margin-top: 110px;
-}
-.work-story-head {
-  max-width: 760px;
-  margin-bottom: 30px;
-}
-.work-story-head h2 {
-  margin: 16px 0 12px;
-  font-size: clamp(30px, 3.9vw, 50px);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.work-story-head p {
-  color: var(--muted);
-  font-size: 16px;
-}
-.work-story-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 28px;
-  margin: 34px 0 0;
-}
-.work-story-facts > div {
-  padding: 18px 0 8px;
-  border-top: 2px solid var(--line);
-}
-.work-story-facts dt {
-  color: var(--teal);
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-}
-.work-story-facts dd {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.65;
-}
-.work-story-flag {
-  display: table;
-  margin-top: 10px;
-  padding: 2px 9px;
-  border: 1px dashed color-mix(in srgb, var(--teal) 65%, transparent);
-  border-radius: 99px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.work-story-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px 40px;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.work-story-foot p {
-  max-width: 68ch;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-@media (max-width: 960px) {
-  .work-story-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
-  .work-story-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 .work-row .project-visual {
   margin: 0;
   height: 320px;
@@ -1206,7 +1146,7 @@ textarea:focus-visible {
 [data-reveal]:focus-within [data-reveal-part] {
   opacity: 1 !important;
 }
-.work-row h2 {
+.work-row h3 {
   font-size: 33px;
   margin: 18px 0;
 }
@@ -1334,21 +1274,6 @@ textarea:focus-visible {
 }
 .field.full {
   grid-column: 1/-1;
-}
-.field > label {
-  font-weight: 600;
-}
-.field-hint {
-  margin-top: -3px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-.form-grid .field > :is(input, select, textarea) {
-  margin-top: auto;
-}
-.form-grid .field > .field-error {
-  margin-top: 0;
 }
 .form-note {
   font-size: 10px;
@@ -1902,7 +1827,7 @@ textarea:focus-visible {
   .work-row {
     gap: 30px;
   }
-  .work-row h2 {
+  .work-row h3 {
     font-size: 28px;
   }
   .contact-layout {
@@ -2270,7 +2195,7 @@ textarea:focus-visible {
   .work-row .project-visual {
     height: 240px;
   }
-  .work-row h2 {
+  .work-row h3 {
     font-size: 29px;
   }
   .work-list {
@@ -2570,7 +2495,7 @@ textarea:focus-visible {
 }
 .people-story p,
 .people-story li {
-  color: #607587;
+  color: #566a7c;
   line-height: 1.8;
   font-size: 14px;
 }
@@ -2794,6 +2719,10 @@ textarea:focus-visible {
 }
 .industry-grid .industry-card {
   padding-right: 30%;
+}
+/* These lines run over footage, so they take a deeper ink than body copy. */
+:root:not([data-theme='midnight']) .industry-grid .industry-card p {
+  color: #2f3b57;
 }
 .industry-video {
   position: absolute;
@@ -3112,22 +3041,55 @@ html.lenis.lenis-smooth {
   padding-top: 2vw;
   user-select: none;
 }
-.footer-mega span {
+.footer-mega-word {
   display: block;
+  position: relative;
   font-family: var(--font-display);
   font-size: clamp(88px, 24.5vw, 360px);
   font-weight: 750;
   letter-spacing: -0.075em;
   text-align: center;
-  background: linear-gradient(
-    180deg,
-    var(--navy) 0%,
-    var(--teal) 70%,
-    #83d8b8 100%
-  );
+  white-space: nowrap;
+}
+/* Each letter paints the theme's fill, with two lights over it that follow
+   the pointer (footer-wordmark.tsx). The padding gives the tight letters
+   room to paint their full shape, and enough below the page edge that a
+   risen letter never shows where it ends; the margins take it back. */
+.footer-mega-letter {
+  --reach: calc(var(--glow, 0) * 1em);
+  --below: 0.06em;
+  display: inline-block;
+  padding: 0 0.1em var(--below);
+  margin: 0 -0.1em calc(var(--below) * -1) calc(var(--kern, 0em) - 0.1em);
+  background:
+    radial-gradient(
+      circle calc(var(--reach) * 0.62) at var(--lead-x, 50%) var(--lead-y, 50%),
+      var(--mega-core) 0%,
+      var(--mega-light) 34%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle calc(var(--reach) * 1.05) at var(--trail-x, 50%)
+        var(--trail-y, 50%),
+      var(--mega-trail) 0%,
+      transparent 100%
+    ),
+    var(--mega-fill) 0 0 / 100% calc(100% - var(--below)) no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  translate: 0 calc(var(--lift, 0) * -0.045em);
+}
+/* While lit, each letter is its own layer, so only lit ones repaint. */
+.footer-mega-word[data-lit] .footer-mega-letter {
+  will-change: translate;
+}
+/* The font's own kerning for "ks" and "ya", which separate letters lose. */
+.footer-mega-letter:nth-child(4) {
+  --kern: -0.01em;
+}
+.footer-mega-letter:nth-child(7) {
+  --kern: -0.02em;
 }
 
 /* ── Clean layer (Kelder-inspired, 2026-11-24) ──────────────────────────
@@ -3243,9 +3205,21 @@ p {
 /* Silk threads (components/silk-lines.tsx). */
 .silk {
   fill: none;
-  stroke: currentColor;
   stroke-width: 0.8;
-  vector-effect: non-scaling-stroke;
+}
+.silk-bundle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 33.3334%;
+  height: 100%;
+  overflow: visible;
+  /* Keep the painted threads while the hero scales on scroll. */
+  will-change: transform;
+}
+.silk-right {
+  right: 0;
+  left: auto;
 }
 .silk path {
   stroke-dasharray: 1;
@@ -3258,8 +3232,6 @@ p {
   }
   .silk-bundle {
     animation: silk-sway 9s ease-in-out infinite alternate;
-    transform-box: fill-box;
-    transform-origin: center;
   }
   .silk-right {
     animation-delay: -4.5s;
@@ -3324,11 +3296,11 @@ p {
   border-top-color: #ffffff1a;
   color: #8f9ad3;
 }
-.footer-mega span {
-  background: linear-gradient(180deg, #c9d6ff 0%, #6f8cff 55%, #2f55d800 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.footer-mega {
+  --mega-fill: linear-gradient(180deg, #c9d6ff 0%, #6f8cff 55%, #2f55d800 100%);
+  --mega-core: #effff8;
+  --mega-light: #7fe3c6;
+  --mega-trail: #5f7dffcc;
 }
 
 /* Inner page heads: a soft blue wash from the header down. */

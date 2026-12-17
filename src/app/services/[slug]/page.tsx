@@ -1,3 +1,4 @@
+import { EngineeringTalent } from '@/components/company-profile';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -28,9 +29,7 @@ export default async function Service({
   const { slug } = await params;
   const s = services.find((s) => s.slug === slug);
   if (!s) notFound();
-  const related = s.related.flatMap((id) =>
-    services.filter((r) => r.slug === id),
-  );
+  const related = services.filter((r) => r.slug !== slug).slice(0, 3);
   return (
     <main id="main">
       <section className="page-hero wrap">
@@ -67,8 +66,12 @@ export default async function Service({
       </section>
       <section className="section wrap detail-layout">
         <div>
-          <span className="eyebrow">THE FIRST QUESTION</span>
-          <h2>{s.question}</h2>
+          <span className="eyebrow">TURNING POSSIBILITY INTO PRACTICE</span>
+          <h2>
+            Start with your challenge.
+            <br />
+            Build with purpose.
+          </h2>
           <p>{s.detail}</p>
         </div>
         <div className="area-list">
@@ -80,15 +83,12 @@ export default async function Service({
           ))}
         </div>
       </section>
+      {s.slug === 'ai-data' && <EngineeringTalent />}
       {s.slug === 'quality-managed-services' && <QualityStandards />}
       <section className="section wrap" style={{ paddingTop: 0 }}>
-        <span className="eyebrow">WHERE TO GO NEXT</span>
-        <h2 style={{ marginTop: 16 }}>{s.next.heading}</h2>
+        <span className="eyebrow">CONNECTED EXPERTISE</span>
+        <h2 style={{ marginTop: 16 }}>Explore what’s next.</h2>
         <div className="related-links">
-          <Link className="related-link related-link-lead" href={s.next.href}>
-            {s.next.label}
-            <ArrowUpRight size={19} aria-hidden="true" />
-          </Link>
           {related.map((r) => (
             <Link
               className="related-link"

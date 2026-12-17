@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { caseStudies } from '@/data/case-studies';
 import { projectAreas } from '@/data/content';
 import { ProjectVisual } from './visuals';
 import { MagnetField } from './magnet-field';
@@ -19,14 +20,10 @@ export function DeliveryExperience() {
         <div>
           <span className="eyebrow">02 — DELIVERY EXPERIENCE</span>
           <h2>
-            Where engineering
+            Technology that connects
             <br />
-            <span className="muted">meets daily work.</span>
+            <span className="muted">to the real world.</span>
           </h2>
-          <p className={styles.intro}>
-            Explore how information moves through a factory, a business
-            workflow, and a healthcare operation.
-          </p>
         </div>
         <Link className="text-link" href="/work/">
           Explore our work <ArrowUpRight size={18} />
@@ -75,10 +72,24 @@ export function DeliveryExperience() {
           </Link>
         ))}
       </div>
-      <p className="content-note">
-        Selected delivery areas. Detailed case studies will be added as approved
-        project stories become available.
-      </p>
+      <nav
+        className={styles.cases}
+        aria-labelledby="delivery-cases"
+        data-reveal
+      >
+        <h3 id="delivery-cases">Project case studies</h3>
+        <ol>
+          {caseStudies.map(({ id, title }, index) => (
+            <li key={id}>
+              <Link href={`/work/#${id}`}>
+                <span>Use case {index + 1}</span>
+                {title}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { DeliveryConsole } from './delivery-console';
 import { Curtain } from './curtain';
 import { AuroraShader } from './aurora-shader';
 import { HyderabadTime } from './hyderabad-time';
+import { capabilities, inline, positioning } from '@/data/company';
 import styles from './home-hero.module.css';
 
 /**
@@ -23,7 +24,7 @@ export function HomeHero() {
       </div>
       <div className={styles.backdrop} aria-hidden="true" data-hero-media>
         <HalftoneField className={styles.dots} />
-        <SilkLines className={styles.silk} />
+        <SilkLines className={styles.silk} fade="ends" />
       </div>
       <div className={`wrap ${styles.content}`} data-hero-content>
         <p className={styles.badge}>
@@ -32,23 +33,48 @@ export function HomeHero() {
           <HyderabadTime className={styles.time} />
         </p>
         <h1 id="home-heading">
-          <Curtain delay={0.05}>
-            <span className={styles.line}>Software, AI &amp;</span>{' '}
-            <span className={styles.line}>
-              <em>engineering.</em>
-            </span>
-          </Curtain>
+          <span className={styles.corporate}>
+            <Curtain delay={0.05}>
+              <span className={styles.line}>Technology &amp; Digital</span>{' '}
+              <span className={styles.line}>
+                <em>Transformation</em>
+              </span>
+            </Curtain>
+          </span>
+          <span className={styles.standard}>
+            <Curtain delay={0.05}>
+              <span className={styles.line}>Software, AI &amp;</span>{' '}
+              <span className={styles.line}>
+                <em>engineering.</em>
+              </span>
+            </Curtain>
+          </span>
         </h1>
         <p className={styles.description}>
-          We build software, connect devices, and bring operational data
-          together for the teams that run your business.
+          <span className={styles.standard}>
+            For businesses modernizing operations, building connected products
+            or expanding their technical teams.
+          </span>
+          <span className={styles.corporate}>{positioning}</span>
+        </p>
+        <p className={`${styles.capabilities} ${styles.corporate}`}>
+          {inline(capabilities, '|')}
         </p>
         <div className={styles.actions}>
           <Link className={styles.primary} href="/contact/">
             Discuss your project <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link className={styles.secondary} href="/work/">
-            Explore our work
+          <Link
+            className={`${styles.secondary} ${styles.corporate}`}
+            href="#profile"
+          >
+            Explore company profile
+          </Link>
+          <Link
+            className={`${styles.secondary} ${styles.standard}`}
+            href="/services/"
+          >
+            Explore expertise
           </Link>
         </div>
       </div>

@@ -1,5 +1,7 @@
 # Lakshya Software Technologies website walkthrough
 
+> **Superseded.** This describes the earlier light design. For the current site and the two design versions see [docs/handover/02-site-walkthrough.md](../docs/handover/02-site-walkthrough.md).
+
 Lakshya is a Hyderabad-based technology services company. The site helps businesses find an engineering service, see where Lakshya has applied it, and start a project enquiry. It also gives applicants a way to explore the company and contact its recruitment team.
 
 ## What the website looks like

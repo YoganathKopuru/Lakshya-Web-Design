@@ -579,3 +579,12 @@
 :global([data-theme='midnight']) .card:focus-visible {
   outline-color: var(--teal);
 }
+
+/* ── Corporate theme ──────────────────────────────────────────────────── */
+:global([data-theme='corporate']) .card[data-active='true'] h3 {
+  color: var(--night);
+}
+:global([data-theme='corporate']) .card::after,
+:global([data-theme='corporate']) .accent {
+  background: linear-gradient(90deg, var(--night), var(--blue) 55%, #00a99d);
+}

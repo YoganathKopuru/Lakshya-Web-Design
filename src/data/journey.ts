@@ -1,3 +1,5 @@
+import { figures } from './company';
+
 // Delivery stages and headline figures, shared by the homepage hero console
 // and the delivery journey section so both always say the same thing.
 export const journeyStages = [
@@ -12,7 +14,7 @@ export const journeyStages = [
 
 export const companyFigures = [
   ['2015', 'Established'],
-  ['10+', 'Years of experience'],
-  ['350+', 'Projects worldwide'],
-  ['99%', 'Client satisfaction'],
+  [figures.countries, 'Countries'],
+  [figures.professionals, 'Professionals'],
+  [figures.certifications, 'ISO certifications'],
 ] as const;

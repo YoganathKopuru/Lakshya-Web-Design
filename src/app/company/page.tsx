@@ -1,3 +1,4 @@
+import { CompanyOverview } from '@/components/company-profile';
 import { PeopleStory } from '@/components/people-story';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
@@ -23,10 +24,12 @@ export default function Company() {
           </Curtain>
         </h1>
         <p>
-          Lakshya Software Technologies is based in Hyderabad. Our teams work
-          across business software, data, silicon, and connected devices.
+          Lakshya Software Technologies brings IT services, engineering and
+          talent together to help organizations turn their ambitions into
+          working solutions.
         </p>
       </section>
+      <CompanyOverview />
       <section className="section wrap">
         <div className="detail-layout" data-reveal>
           <div>
@@ -45,8 +48,9 @@ export default function Company() {
               support.
             </p>
             <p style={{ marginTop: 20 }}>
-              Based in Hyderabad, we bring connected capabilities to operational
-              challenges—from manufacturing ERP and government workflows to
+              Headquartered in Hyderabad, with offices in the UAE, UK, USA and
+              Singapore, we bring connected capabilities to operational
+              challenges, from manufacturing ERP and government workflows to
               healthcare monitoring and people management systems.
             </p>
             <Link className="text-link" href="/work/" style={{ marginTop: 25 }}>
@@ -84,6 +88,6 @@ export default function Company() {
 
 export const metadata = pageMetadata(
   'Our company',
-  'Meet Lakshya Software Technologies, a Hyderabad team connecting software, engineering and talent with business priorities.',
+  'Meet Lakshya Software Technologies, a global technology, consulting and workforce solutions partner with 350+ professionals in five countries.',
   '/company/',
 );

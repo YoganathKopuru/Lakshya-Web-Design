@@ -1,3 +1,4 @@
+import { IndustryProfile } from '@/components/company-profile';
 import { IndustryVideo } from '@/components/industry-video';
 import { pageMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
@@ -10,7 +11,6 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { ContactBand } from '@/components/chrome';
-import { services } from '@/data/content';
 import { Curtain } from '@/components/curtain';
 import { HeroArt } from '@/components/hero-art';
 import { HeroAurora } from '@/components/hero-aurora';
@@ -21,7 +21,7 @@ const industries = [
     icon: Factory,
     asset: '/industry-factory',
     description:
-      'Connect production, stock, and planning records so teams can trace what happened between the shop floor and the ERP.',
+      'Connect operations with ERP, inventory workflows and business applications.',
     service: 'enterprise-platforms',
   },
   {
@@ -29,7 +29,7 @@ const industries = [
     icon: HeartPulse,
     asset: '/industry-health',
     description:
-      'Bring monitoring and operational information into a shared view so staff can see what needs attention and coordinate the next step.',
+      'Bring operational information together with monitoring systems and dashboards.',
     service: 'software-engineering',
   },
   {
@@ -37,7 +37,7 @@ const industries = [
     icon: Landmark,
     asset: '/industry-civic',
     description:
-      'Make requests, approvals, and handoffs traceable, with clear responsibilities and an audit trail for each stage.',
+      'Simplify internal processes with role-based workflows, automation and auditing.',
     service: 'software-engineering',
   },
   {
@@ -45,7 +45,7 @@ const industries = [
     icon: Building2,
     asset: '/engineering-team',
     description:
-      'Connect HR, payroll, customer, and finance workflows so teams can follow a record across the business.',
+      'Support people and operations with HRMS, payroll, CRM and cloud services.',
     service: 'enterprise-platforms',
   },
 ];
@@ -68,9 +68,11 @@ export default function Industries() {
           and build around the people who use your systems.
         </p>
       </section>
-      <h2 id="industries-list" className="visually-hidden">
-        Industries we serve
-      </h2>
+      <IndustryProfile />
+      <div className="wrap industry-intro">
+        <span className="eyebrow">IN DAY-TO-DAY OPERATIONS</span>
+        <h2 id="industries-list">How that looks in practice.</h2>
+      </div>
       <section
         className="section wrap industry-grid"
         aria-labelledby="industries-list"
@@ -83,8 +85,7 @@ export default function Industries() {
             <h3>{name}</h3>
             <p>{description}</p>
             <Link className="text-link" href={`/services/${service}/`}>
-              {services.find((s) => s.slug === service)?.explore}{' '}
-              <ArrowUpRight size={17} aria-hidden="true" />
+              Explore relevant services <ArrowUpRight size={17} />
             </Link>
           </article>
         ))}
@@ -96,6 +97,6 @@ export default function Industries() {
 
 export const metadata = pageMetadata(
   'Industries',
-  'Explore Lakshya technology capabilities across manufacturing, healthcare, public services and other industries.',
+  'Explore Lakshya’s focus sectors: semiconductor, healthcare, oil & gas, BFSI and e-Governance, with technology and talent for each.',
   '/industries/',
 );

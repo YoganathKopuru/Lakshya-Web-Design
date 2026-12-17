@@ -27,6 +27,16 @@ const palettes: Record<ThemeId, Palette> = {
     glow: 'rgba(70, 211, 179, 0.35)',
     spark: [158, 230, 211],
   },
+  corporate: {
+    idle: 'rgba(6, 62, 151, 0.1)',
+    stops: [
+      [6, 62, 151],
+      [11, 87, 201],
+      [0, 169, 157],
+    ],
+    glow: 'rgba(0, 169, 157, 0.24)',
+    spark: [0, 115, 104],
+  },
   clean: {
     idle: 'rgba(15, 12, 89, 0.1)',
     stops: [
